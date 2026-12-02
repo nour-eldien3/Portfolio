@@ -219,7 +219,7 @@
 
         <!-- Language Switcher (AR / EN) -->
         <button onclick="toggleLanguage()" id="langBtn" class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition cursor-pointer">
-          EN
+          عربي
         </button>
 
         <!-- Theme Toggle -->
@@ -315,8 +315,8 @@
             <div class="relative group mb-3">
               <div class="w-28 h-28 rounded-2xl bg-gradient-to-tr from-cyan-500 via-teal-400 to-emerald-500 p-0.5 shadow-xl avatar-frame-glow overflow-hidden">
                 <div id="heroAvatarContainer" class="w-full h-full rounded-[14px] bg-slate-900 flex items-center justify-center text-white font-mono text-3xl font-extrabold overflow-hidden relative">
-                  <span id="heroMonogram">&lt;N/&gt;</span>
-                  <img id="heroPhotoImg" src="" alt="نور الدين محمد" class="hidden w-full h-full object-cover select-none pointer-events-none" />
+                  <span id="heroMonogram" class="hidden">&lt;N/&gt;</span>
+                  <img id="heroPhotoImg" src="photo.jpeg" onerror="handlePhotoError()" alt="نور الدين محمد" style="object-position: center 20%;" class="w-full h-full object-cover select-none pointer-events-none" />
                 </div>
               </div>
               <button type="button" onclick="document.getElementById('quickPhotoInput').click()" class="owner-only-control hidden no-print absolute -bottom-2 -end-2 w-9 h-9 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white shadow-lg items-center justify-center transition cursor-pointer" title="تغيير الصورة الشخصية">
@@ -1017,8 +1017,8 @@
         <!-- Personal Photo Uploader inside Modal -->
         <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center gap-4">
           <div class="w-16 h-16 shrink-0 rounded-2xl bg-slate-900 border border-cyan-500/40 overflow-hidden flex items-center justify-center text-white font-mono font-bold text-lg">
-            <span id="modalMonogram">&lt;N/&gt;</span>
-            <img id="modalPhotoPreview" src="" alt="Preview" class="hidden w-full h-full object-cover" />
+            <span id="modalMonogram" class="hidden">&lt;N/&gt;</span>
+            <img id="modalPhotoPreview" src="photo.jpeg" alt="Preview" class="w-full h-full object-cover" />
           </div>
           <div class="flex-1 space-y-2">
             <p class="text-xs font-bold" data-i18n="lblModalPhoto">الصورة الشخصية</p>
@@ -1032,7 +1032,7 @@
             </div>
             <div class="flex items-center gap-2 pt-1">
               <span class="text-[11px] text-slate-500" data-i18n="lblPhotoPos">محاذاة رأسية:</span>
-              <input type="range" id="photoPosRange" min="0" max="100" value="25" oninput="setPhotoPosition(this.value)" class="flex-1 accent-cyan-500 cursor-pointer" />
+              <input type="range" id="photoPosRange" min="0" max="100" value="20" oninput="setPhotoPosition(this.value)" class="flex-1 accent-cyan-500 cursor-pointer" />
             </div>
           </div>
         </div>
@@ -1087,7 +1087,7 @@
     let isOwnerUnlocked = false;
     let pendingProtectedAction = null;
 
-    // Default Profile State with verified details & phone number
+    // Default Profile State with hosted photo.jpeg for all visitors
     const DEFAULT_PROFILE = {
       phone: '+20 106 123 4478',
       email: 'ethar0nour12345@gmail.com',
@@ -1096,8 +1096,8 @@
       linkedinLabel: 'Nour Mohamed',
       discord: 'nour080880',
       instagram: 'tx.nour',
-      photoData: '',
-      photoPosY: 25,
+      photoData: 'photo.jpeg',
+      photoPosY: 20,
       customLinks: []
     };
 
@@ -1355,6 +1355,12 @@
       }
     };
 
+    // Fallback if photo.jpeg fails to load
+    function handlePhotoError() {
+      profileState.photoData = '';
+      renderPhotoUI();
+    }
+
     // Filter Tools by Category
     function filterTools(category, btnEl) {
       document.querySelectorAll('.tool-filter-btn').forEach((btn) => {
@@ -1505,9 +1511,13 @@
     // Load saved data from localStorage
     function loadProfileData() {
       try {
-        const saved = localStorage.getItem('nour_portfolio_v4');
+        const saved = localStorage.getItem('nour_portfolio_v5');
         if (saved) {
-          profileState = { ...DEFAULT_PROFILE, ...JSON.parse(saved) };
+          const parsed = JSON.parse(saved);
+          profileState = { ...DEFAULT_PROFILE, ...parsed };
+          if (!profileState.photoData) {
+            profileState.photoData = 'photo.jpeg';
+          }
         }
       } catch (e) {
         console.warn('Could not load saved profile state:', e);
@@ -1552,7 +1562,7 @@
     }
 
     function adjustPhotoPosition(delta) {
-      const next = Math.min(100, Math.max(0, (profileState.photoPosY ?? 25) + delta));
+      const next = Math.min(100, Math.max(0, (profileState.photoPosY ?? 20) + delta));
       setPhotoPosition(next);
     }
 
@@ -1576,7 +1586,7 @@
       const heroControls = document.getElementById('heroPhotoControls');
       const modalImg = document.getElementById('modalPhotoPreview');
       const modalMonogram = document.getElementById('modalMonogram');
-      const posY = profileState.photoPosY ?? 25;
+      const posY = profileState.photoPosY ?? 20;
 
       if (!heroImg || !heroMonogram || !heroControls) return;
 
@@ -1616,7 +1626,7 @@
 
     function saveStateToStorage() {
       try {
-        localStorage.setItem('nour_portfolio_v4', JSON.stringify(profileState));
+        localStorage.setItem('nour_portfolio_v5', JSON.stringify(profileState));
       } catch (e) {
         console.warn('Storage quota exceeded:', e);
       }
@@ -1694,7 +1704,7 @@
       }[m]));
     }
 
-    // Copy helpers (iFrame-safe fallback using execCommand)
+    // Copy helpers
     function copyField(field) {
       const map = {
         phone: profileState.phone,
@@ -1749,7 +1759,7 @@
       document.getElementById('inputLinkedin').value = profileState.linkedinUrl || '';
       document.getElementById('inputGithub').value = profileState.github || '';
       document.getElementById('inputInstagram').value = profileState.instagram || '';
-      document.getElementById('photoPosRange').value = profileState.photoPosY ?? 25;
+      document.getElementById('photoPosRange').value = profileState.photoPosY ?? 20;
       document.getElementById('extraLinkTitle').value = '';
       document.getElementById('extraLinkUrl').value = '';
       renderPhotoUI();
