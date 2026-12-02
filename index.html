@@ -1,17 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="en" dir="ltr" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>نور الدين محمد | Nour Eldien Mohamed — Portfolio</title>
-
-  <!-- Google Fonts: Cairo (Arabic) & Inter (English) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -21,70 +13,111 @@
       theme: {
         extend: {
           fontFamily: {
-            cairo: ['Cairo', 'sans-serif'],
-            inter: ['Inter', 'sans-serif'],
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
           },
-        },
-      },
+          colors: {
+            brand: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            },
+            accent: {
+              400: '#34d399',
+              500: '#10b981',
+            }
+          }
+        }
+      }
     };
   </script>
 
-  <style>
-    /* Base Typography & Smooth Scrolling */
-    html {
-      scroll-behavior: smooth;
-    }
+  <!-- Google Fonts: Cairo (Arabic) & Inter + JetBrains Mono (English/Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
 
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
     body {
       font-family: 'Cairo', 'Inter', sans-serif;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
     }
-
     html[lang="en"] body {
       font-family: 'Inter', 'Cairo', sans-serif;
     }
 
-    /* Subtle Tech Grid Background */
+    /* Subtle animated background grid */
     .tech-grid-dark {
-      background-image: 
-        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.14), transparent 38%),
-        radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.12), transparent 38%),
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(14, 165, 233, 0.14), transparent 38%),
+        radial-gradient(circle at 82% 85%, rgba(16, 185, 129, 0.12), transparent 38%),
         linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
     }
 
     .tech-grid-light {
-      background-image: 
-        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.12), transparent 40%),
-        radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.10), transparent 40%),
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(14, 165, 233, 0.09), transparent 38%),
+        radial-gradient(circle at 82% 85%, rgba(16, 185, 129, 0.08), transparent 38%),
         linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
     }
 
-    /* Floating Tech Particle Canvas */
-    #techCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.65;
+    /* Keyframe Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(3deg); }
     }
 
-    /* Keep Main Content & Header Above Canvas */
-    header, main, footer {
-      position: relative;
-      z-index: 1;
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.35); }
+      50% { box-shadow: 0 0 28px 6px rgba(16, 185, 129, 0.28); }
     }
 
-    /* Scroll Reveal Animations */
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .animate-gradient-text {
+      background-size: 200% 200%;
+      animation: gradientShift 5s ease infinite;
+    }
+
+    .avatar-frame-glow {
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.1em;
+      background-color: #22d3ee;
+      margin-inline-start: 4px;
+      vertical-align: middle;
+      animation: blinkCaret 0.85s infinite;
+    }
+
+    /* Scroll Reveal Animation */
     .reveal-item {
       opacity: 0;
       transform: translateY(24px) scale(0.985);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .reveal-item.is-visible {
@@ -92,102 +125,65 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Card Hover Glow & Smooth 3D Tilt */
-    .glass-card {
-      backdrop-filter: blur(12px);
+    /* Interactive Card Tilt & Hover Glow */
+    .tilt-card {
       transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
 
-    .glass-card:hover {
-      box-shadow: 0 20px 38px -15px rgba(6, 182, 212, 0.22);
+    .tilt-card:hover {
+      box-shadow: 0 18px 38px -12px rgba(14, 165, 233, 0.22);
     }
 
-    /* Typing Cursor Blink */
-    .typing-cursor::after {
-      content: '|';
-      display: inline-block;
-      margin-inline-start: 3px;
-      color: #06b6d4;
-      animation: cursorBlink 0.9s infinite;
-    }
-
-    @keyframes cursorBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-
-    /* Animated Skill Bar Fill */
+    /* Animated Skill Progress Bar */
     .skill-bar-fill {
       width: 0%;
       transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Avatar Ring Subtle Pulse */
-    @keyframes avatarOrbit {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.35); }
-      50% { transform: scale(1.02); box-shadow: 0 0 28px 2px rgba(16, 185, 129, 0.25); }
+    /* Floating Tech Canvas */
+    #techParticlesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    .avatar-frame-glow {
-      animation: avatarOrbit 4s ease-in-out infinite;
-    }
-
-    /* Print / PDF Export Styles for University Submission */
+    /* Clean Print / PDF Export Styling for Professor Submission */
     @media print {
-      body {
+      .no-print, #techParticlesCanvas { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .print-card {
         background: #ffffff !important;
-        color: #0f172a !important;
-      }
-      .no-print, #techCanvas {
-        display: none !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
       }
       .reveal-item {
         opacity: 1 !important;
         transform: none !important;
       }
-      .glass-card {
-        background: #ffffff !important;
-        border: 1px solid #cbd5e1 !important;
-        box-shadow: none !important;
-        color: #0f172a !important;
-        break-inside: avoid;
-      }
-      .print-dark-text {
-        color: #0f172a !important;
-      }
-      .print-muted-text {
-        color: #475569 !important;
-      }
-      section {
-        padding-top: 1.25rem !important;
-        padding-bottom: 1.25rem !important;
+      .skill-bar-fill {
+        width: var(--target-width, 85%) !important;
       }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 tech-grid-light dark:tech-grid-dark min-h-screen antialiased selection:bg-cyan-500 selection:text-white">
+<body class="bg-slate-50 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 tech-grid-light dark:tech-grid-dark min-h-screen transition-colors duration-300 relative">
 
-  <!-- Interactive Floating Geometric Tech Background -->
-  <canvas id="techCanvas" aria-hidden="true"></canvas>
+  <!-- Animated Background Tech Network Canvas -->
+  <canvas id="techParticlesCanvas" aria-hidden="true"></canvas>
 
-  <!-- Hidden Quick Photo Input for Instant Hero Upload -->
-  <input type="file" id="quickPhotoInput" accept="image/*" class="hidden" onchange="handlePhotoFileChange(event, 'hero')" />
-
-  <!-- Toast Notification -->
-  <div id="toast" class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
-    <div class="flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white border border-cyan-500/40 shadow-2xl text-sm font-semibold">
-      <i class="fa-solid fa-circle-check text-emerald-400"></i>
-      <span id="toastMessage">تم النسخ بنجاح</span>
-    </div>
-  </div>
+  <!-- Hidden File Input for Owner Photo Upload -->
+  <input type="file" id="quickPhotoInput" accept="image/*" class="hidden" onchange="handlePhotoFileSelect(event)" />
 
   <!-- Top Navigation Bar -->
   <header class="no-print sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#070b14]/80 backdrop-blur-lg">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand / Monogram -->
-      <a href="#about" class="flex items-center gap-2.5 group">
+      <!-- Brand / Monogram (Double-click for hidden Owner Admin Login) -->
+      <a href="#about" ondblclick="triggerSecretOwnerLogin(event)" class="flex items-center gap-2.5 group select-none" title="نور الدين محمد">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-emerald-500 flex items-center justify-center text-white font-mono font-extrabold text-base shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition">
           &lt;N/&gt;
         </div>
@@ -204,13 +200,14 @@
         <a href="#tools" class="hover:text-cyan-500 transition" data-i18n="navTools">أدواتي (Tools)</a>
         <a href="#accounts" class="hover:text-cyan-500 transition" data-i18n="navAccounts">حساباتي وأرقامي</a>
         <a href="#projects" class="hover:text-cyan-500 transition" data-i18n="navProjects">أعمالي</a>
+        <a href="#contact-form" class="hover:text-cyan-500 transition" data-i18n="navMessage">راسلني</a>
       </nav>
 
       <!-- Action Controls -->
       <div class="flex items-center gap-2">
-        <!-- Password-Protected Edit Info Button -->
-        <button onclick="requestProtectedAction('edit')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30 transition flex items-center gap-1.5 cursor-pointer" title="تعديل بياناتك (محمي بكلمة مرور)">
-          <i id="editLockIcon" class="fa-solid fa-lock text-xs"></i>
+        <!-- Owner-Only Edit Info Button (Hidden from visitors until unlocked) -->
+        <button id="navEditBtn" onclick="openEditModal()" class="owner-only-control hidden px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30 transition items-center gap-1.5 cursor-pointer" title="تعديل بياناتك">
+          <i id="editLockIcon" class="fa-solid fa-lock-open text-emerald-400 text-xs"></i>
           <span class="hidden sm:inline" data-i18n="btnEdit">تعديل بياناتي</span>
         </button>
 
@@ -220,879 +217,895 @@
           <span class="hidden sm:inline" data-i18n="btnPdf">حفظ PDF</span>
         </button>
 
-        <!-- Language Switcher -->
-        <button onclick="toggleLanguage()" id="langToggleBtn" class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition cursor-pointer">
+        <!-- Language Switcher (AR / EN) -->
+        <button onclick="toggleLanguage()" id="langBtn" class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition cursor-pointer">
           EN
         </button>
 
-        <!-- Dark / Light Theme Toggle -->
-        <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 flex items-center justify-center transition cursor-pointer" aria-label="Toggle Theme">
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 flex items-center justify-center transition cursor-pointer" aria-label="تبديل المظهر">
           <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
 
-    <!-- 1. HERO SECTION -->
-    <section id="about" class="pt-10 sm:pt-16 pb-12 reveal-item">
-      <div class="glass-card rounded-3xl p-6 sm:p-10 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 shadow-xl">
-        <div class="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-8">
-          
-          <!-- Left / Main Info -->
-          <div class="flex-1 text-center lg:text-start">
-            <!-- Academic Status Badges -->
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-5">
-              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30">
-                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-                <span data-i18n="badgeUni">جامعة الابتكار — Innovation University</span>
-              </span>
-              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
-                <i class="fa-solid fa-id-card"></i>
-                <span>ID: 26030073</span>
-              </span>
-            </div>
+    <!-- 1. HERO / ACADEMIC COVER SECTION -->
+    <section id="about" class="reveal-item relative rounded-3xl p-6 sm:p-10 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 shadow-xl backdrop-blur-md print-card overflow-hidden">
+      <!-- Decorative Glow Orbs -->
+      <div class="pointer-events-none absolute -top-24 -end-24 w-72 h-72 rounded-full bg-cyan-500/15 blur-3xl animate-float-slow"></div>
+      <div class="pointer-events-none absolute -bottom-24 -start-24 w-72 h-72 rounded-full bg-emerald-500/15 blur-3xl animate-float-slow" style="animation-delay: 2.5s;"></div>
 
-            <!-- Name -->
-            <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-3 bg-gradient-to-l from-cyan-500 via-teal-400 to-emerald-500 bg-clip-text text-transparent print-dark-text">
-              <span data-i18n="heroName">نور الدين محمد</span>
+      <div class="relative flex flex-col lg:flex-row items-center justify-between gap-8">
+        <!-- Left / Main Intro -->
+        <div class="flex-1 space-y-5 text-center lg:text-start">
+          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">
+              <i class="fa-solid fa-graduation-cap me-1.5"></i>
+              <span data-i18n="heroBadge">جامعة الابتكار — Innovation University</span>
+            </span>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+              <i class="fa-solid fa-id-card me-1.5"></i>ID: 26030073
+            </span>
+          </div>
+
+          <div>
+            <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+              <span class="bg-gradient-to-l from-cyan-400 via-teal-400 to-emerald-400 bg-clip-text text-transparent animate-gradient-text" data-i18n="heroTitle">
+                نور الدين محمد
+              </span>
             </h1>
-            <p class="text-base sm:text-xl font-bold text-slate-600 dark:text-slate-300 font-inter mb-3">
+            <p class="mt-1.5 text-base sm:text-lg font-mono font-semibold text-slate-500 dark:text-slate-400">
               Nour Eldien Mohamed
             </p>
-
-            <!-- Animated Typing Role Switcher -->
-            <div class="min-h-[2rem] mb-5 flex items-center justify-center lg:justify-start">
-              <p id="typingRole" class="text-base sm:text-lg font-bold text-cyan-600 dark:text-cyan-400 typing-cursor">
-                طالب علوم حاسب (Computer Science) — الفرقة الأولى | جامعة الابتكار
-              </p>
+            <!-- Animated Typing Subtitle -->
+            <div class="mt-2 h-7 flex items-center justify-center lg:justify-start text-sm sm:text-base font-bold text-cyan-600 dark:text-cyan-400">
+              <span id="typingRoleText"></span><span class="typing-cursor"></span>
             </div>
+          </div>
 
-            <!-- Bio -->
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-7" data-i18n="heroBio">
-              طالب شغوف بمجال علوم الحاسب وتطوير البرمجيات وحل المشكلات البرمجية (Problem Solving) بلغة C++، مع اهتمام ببناء أساس قوي في الشبكات (Cisco Networking) والمنطق الرقمي والرياضيات الهندسية، بالإضافة إلى تصميم العروض والمحتوى البصري باحترافية.
-            </p>
+          <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0" data-i18n="heroBio">
+            طالب شغوف بمجال علوم الحاسب وتطوير البرمجيات وحل المشكلات البرمجية (Problem Solving) بلغة C++، مع اهتمام ببناء أساس قوي في الشبكات (Cisco Networking) والمنطق الرقمي والرياضيات الهندسية، بالإضافة إلى تصميم العروض والمحتوى البصري باحترافية.
+          </p>
 
-            <!-- Primary Action Buttons -->
-            <div class="no-print flex flex-wrap items-center justify-center lg:justify-start gap-3">
-              <a href="#tools" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-cyan-500/25 transition flex items-center gap-2">
-                <i class="fa-solid fa-toolbox"></i>
-                <span data-i18n="ctaTools">أدواتي ومهاراتي</span>
-              </a>
-              <a href="#accounts" class="px-5 py-3 rounded-2xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30 font-bold text-sm transition flex items-center gap-2">
-                <i class="fa-solid fa-address-book"></i>
-                <span data-i18n="ctaContact">حساباتي وأرقامي</span>
-              </a>
-              <a href="https://wa.me/201061234478" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-bold text-sm transition flex items-center gap-2">
-                <i class="fa-brands fa-whatsapp text-base"></i>
-                <span data-i18n="ctaWhatsapp">تواصل واتساب</span>
-              </a>
-              <button onclick="requestProtectedAction('photo')" class="px-5 py-3 rounded-2xl bg-purple-500/10 hover:bg-purple-500/20 text-purple-600 dark:text-purple-400 border border-purple-500/30 font-bold text-sm transition flex items-center gap-2 cursor-pointer">
-                <i class="fa-solid fa-camera"></i>
-                <span data-i18n="ctaUploadPhoto">صورتي الشخصية</span>
+          <!-- Primary Action Buttons -->
+          <div class="no-print flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <a href="#tools" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-cyan-500/25 transition flex items-center gap-2">
+              <i class="fa-solid fa-toolbox"></i>
+              <span data-i18n="ctaTools">أدواتي ومهاراتي</span>
+            </a>
+            <a href="#accounts" class="px-5 py-3 rounded-2xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30 font-bold text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-address-book"></i>
+              <span data-i18n="ctaContact">حساباتي وأرقامي</span>
+            </a>
+            <a href="https://wa.me/201061234478" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-bold text-sm transition flex items-center gap-2">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span data-i18n="ctaWhatsapp">تواصل واتساب</span>
+            </a>
+            <button onclick="document.getElementById('quickPhotoInput').click()" class="owner-only-control hidden px-5 py-3 rounded-2xl bg-purple-500/10 hover:bg-purple-500/20 text-purple-600 dark:text-purple-400 border border-purple-500/30 font-bold text-sm transition items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-camera"></i>
+              <span data-i18n="ctaUploadPhoto">صورتي الشخصية</span>
+            </button>
+          </div>
+
+          <!-- Animated Quick Stats Row -->
+          <div class="pt-3 grid grid-cols-3 gap-3 max-w-md mx-auto lg:mx-0">
+            <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 text-center lg:text-start">
+              <span class="block text-xl sm:text-2xl font-black text-cyan-500 counter-num" data-target="6" data-suffix="+">0</span>
+              <span class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400" data-i18n="statCourses">مقررات أساسية</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 text-center lg:text-start">
+              <span class="block text-xl sm:text-2xl font-black text-emerald-500 counter-num" data-target="12" data-suffix="+">0</span>
+              <span class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400" data-i18n="statTools">أداة ولغة برمجة</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 text-center lg:text-start">
+              <span class="block text-xl sm:text-2xl font-black text-purple-500 counter-num" data-target="100" data-suffix="%">0</span>
+              <span class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400" data-i18n="statReady">جاهزية للتسليم</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right / Academic Profile Card with Personal Photo -->
+        <div class="w-full lg:w-80 shrink-0 rounded-2xl p-6 bg-slate-100/90 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80">
+          <div class="flex flex-col items-center text-center mb-5">
+            <!-- Personal Photo Frame (Non-interactive for visitors) -->
+            <div class="relative group mb-3">
+              <div class="w-28 h-28 rounded-2xl bg-gradient-to-tr from-cyan-500 via-teal-400 to-emerald-500 p-0.5 shadow-xl avatar-frame-glow overflow-hidden">
+                <div id="heroAvatarContainer" class="w-full h-full rounded-[14px] bg-slate-900 flex items-center justify-center text-white font-mono text-3xl font-extrabold overflow-hidden relative">
+                  <span id="heroMonogram">&lt;N/&gt;</span>
+                  <img id="heroPhotoImg" src="" alt="نور الدين محمد" class="hidden w-full h-full object-cover select-none pointer-events-none" />
+                </div>
+              </div>
+              <button type="button" onclick="document.getElementById('quickPhotoInput').click()" class="owner-only-control hidden no-print absolute -bottom-2 -end-2 w-9 h-9 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white shadow-lg items-center justify-center transition cursor-pointer" title="تغيير الصورة الشخصية">
+                <i class="fa-solid fa-camera text-sm"></i>
               </button>
             </div>
 
-            <!-- Animated Highlights Counter Row -->
-            <div class="grid grid-cols-3 gap-3 mt-7 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 max-w-xl mx-auto lg:mx-0">
-              <div class="text-center lg:text-start">
-                <p class="text-xl sm:text-2xl font-mono font-black text-cyan-600 dark:text-cyan-400 stat-counter" data-target="6" data-suffix="+">0</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold" data-i18n="statCourses">مقررات وأساسيات</p>
-              </div>
-              <div class="text-center lg:text-start">
-                <p class="text-xl sm:text-2xl font-mono font-black text-emerald-600 dark:text-emerald-400 stat-counter" data-target="12" data-suffix="+">0</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold" data-i18n="statTools">أدوات ولغات تقنية</p>
-              </div>
-              <div class="text-center lg:text-start">
-                <p class="text-xl sm:text-2xl font-mono font-black text-purple-600 dark:text-purple-400 stat-counter" data-target="100" data-suffix="%">0</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold" data-i18n="statReady">جاهزية للتسليم</p>
-              </div>
+            <!-- Quick Photo Position & Remove Controls (Visible only to Owner when unlocked & photo exists) -->
+            <div id="heroPhotoControls" class="hidden no-print flex-wrap items-center justify-center gap-1.5 mb-2">
+              <button type="button" onclick="adjustPhotoPosition(-10)" class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-cyan-500/20 text-[11px] font-bold cursor-pointer" title="تحريك الصورة لأعلى">
+                <i class="fa-solid fa-arrow-up"></i>
+              </button>
+              <button type="button" onclick="adjustPhotoPosition(10)" class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-cyan-500/20 text-[11px] font-bold cursor-pointer" title="تحريك الصورة لأسفل">
+                <i class="fa-solid fa-arrow-down"></i>
+              </button>
+              <button type="button" onclick="removePhoto()" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 text-[11px] font-bold cursor-pointer">
+                <i class="fa-solid fa-trash-can me-1"></i><span data-i18n="btnRemovePhoto">حذف الصورة</span>
+              </button>
             </div>
+
+            <h2 class="font-bold text-base" data-i18n="cardProfileTitle">البطاقة الأكاديمية</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="cardProfileSub">Academic Year 2026 / 2027</p>
           </div>
 
-          <!-- Right / Academic Profile Card with Personal Photo Uploader -->
-          <div class="w-full lg:w-80 shrink-0 rounded-2xl p-6 bg-slate-100/90 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80">
-            <div class="flex flex-col items-center text-center mb-5">
-              <!-- Personal Photo Frame -->
-              <div class="relative group mb-3">
-                <div onclick="requestProtectedAction('photo')" class="w-28 h-28 rounded-2xl bg-gradient-to-tr from-cyan-500 via-teal-400 to-emerald-500 p-0.5 shadow-xl avatar-frame-glow cursor-pointer overflow-hidden" title="اضغط لرفع صورتك الشخصية (محمي بكلمة مرور)">
-                  <div id="heroAvatarContainer" class="w-full h-full rounded-[14px] bg-slate-900 flex items-center justify-center text-white font-mono text-3xl font-extrabold overflow-hidden relative">
-                    <span id="heroMonogram">&lt;N/&gt;</span>
-                    <img id="heroPhotoImg" src="" alt="نور الدين محمد" class="hidden w-full h-full object-cover select-none" />
-                  </div>
-                </div>
-                <button type="button" onclick="requestProtectedAction('photo')" class="no-print absolute -bottom-2 -end-2 w-9 h-9 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white shadow-lg flex items-center justify-center transition cursor-pointer" title="تغيير الصورة الشخصية">
-                  <i class="fa-solid fa-camera text-sm"></i>
-                </button>
-              </div>
-
-              <!-- Quick Photo Position & Remove Controls -->
-              <div id="heroPhotoControls" class="hidden no-print flex-wrap items-center justify-center gap-1.5 mb-2">
-                <button type="button" onclick="adjustPhotoPosition(-10)" class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-cyan-500/20 text-[11px] font-bold cursor-pointer" title="تحريك الصورة لأعلى">
-                  <i class="fa-solid fa-arrow-up"></i>
-                </button>
-                <button type="button" onclick="adjustPhotoPosition(10)" class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-cyan-500/20 text-[11px] font-bold cursor-pointer" title="تحريك الصورة لأسفل">
-                  <i class="fa-solid fa-arrow-down"></i>
-                </button>
-                <button type="button" onclick="removePhoto()" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 text-[11px] font-bold cursor-pointer">
-                  <i class="fa-solid fa-trash-can me-1"></i><span data-i18n="btnRemovePhoto">حذف الصورة</span>
-                </button>
-              </div>
-
-              <h2 class="font-bold text-base" data-i18n="cardStudentTitle">البطاقة الأكاديمية</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="cardYear">العام الجامعي 2026 / 2027</p>
-            </div>
-
-            <div class="space-y-3 text-sm">
-              <div class="flex items-center justify-between py-2 border-b border-slate-200 dark:border-slate-700">
-                <span class="text-slate-500 dark:text-slate-400" data-i18n="lblFaculty">الكلية:</span>
-                <span class="font-bold" data-i18n="valFaculty">علوم الحاسب (CS)</span>
-              </div>
-              <div class="flex items-center justify-between py-2 border-b border-slate-200 dark:border-slate-700">
-                <span class="text-slate-500 dark:text-slate-400" data-i18n="lblUniversity">الجامعة:</span>
-                <span class="font-bold" data-i18n="valUniversity">جامعة الابتكار</span>
-              </div>
-              <div class="flex items-center justify-between py-2 border-b border-slate-200 dark:border-slate-700">
-                <span class="text-slate-500 dark:text-slate-400" data-i18n="lblLevel">الفرقة:</span>
-                <span class="font-bold" data-i18n="valLevel">الفرقة الأولى (Level 1)</span>
-              </div>
-              <div class="flex items-center justify-between py-2">
-                <span class="text-slate-500 dark:text-slate-400" data-i18n="lblId">الرقم الجامعي:</span>
-                <span class="font-mono font-bold text-cyan-600 dark:text-cyan-400">26030073</span>
-              </div>
-            </div>
-          </div>
-
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-center justify-between border-b border-slate-200/70 dark:border-slate-700/70 pb-2">
+              <span class="text-slate-500 dark:text-slate-400" data-i18n="lblMajor">التخصص:</span>
+              <span class="font-bold" data-i18n="valMajor">علوم الحاسب (CS)</span>
+            </li>
+            <li class="flex items-center justify-between border-b border-slate-200/70 dark:border-slate-700/70 pb-2">
+              <span class="text-slate-500 dark:text-slate-400" data-i18n="lblUni">الجامعة:</span>
+              <span class="font-bold" data-i18n="valUni">جامعة الابتكار</span>
+            </li>
+            <li class="flex items-center justify-between border-b border-slate-200/70 dark:border-slate-700/70 pb-2">
+              <span class="text-slate-500 dark:text-slate-400" data-i18n="lblLevel">الفرقة:</span>
+              <span class="font-bold" data-i18n="valLevel">الأولى (Freshman)</span>
+            </li>
+            <li class="flex items-center justify-between">
+              <span class="text-slate-500 dark:text-slate-400" data-i18n="lblId">الرقم الجامعي:</span>
+              <span class="font-mono font-bold text-cyan-600 dark:text-cyan-400">26030073</span>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- 1.5 DETAILED ABOUT ME & ACADEMIC IDENTITY SECTION -->
-    <section id="story" class="py-8 reveal-item">
+    <!-- 2. WHO I AM / DETAILED BIO & LEARNING PHILOSOPHY -->
+    <section id="story" class="reveal-item">
       <div class="mb-6">
-        <span class="text-xs font-mono uppercase tracking-wider text-cyan-500 font-bold" data-i18n="secStoryTag">ABOUT ME &amp; JOURNEY</span>
+        <span class="text-xs font-mono uppercase tracking-wider text-cyan-500 font-bold" data-i18n="secStoryTag">WHO I AM &amp; VISION</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold mt-1" data-i18n="secStoryTitle">من أنا؟ — تعريفي ومساري الدراسي</h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <!-- Detailed Personal Introduction Card -->
-        <div class="lg:col-span-2 glass-card rounded-3xl p-6 sm:p-8 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-lg">
-                <i class="fa-solid fa-user-astronaut"></i>
-              </div>
-              <h3 class="font-extrabold text-lg sm:text-xl" data-i18n="storyCardHeading">نبذة تعريفية شاملة</h3>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Detailed Personal & Academic Bio -->
+        <div class="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 print-card space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-user-astronaut"></i>
             </div>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-4" data-i18n="storyPara1">
-              أنا نور الدين محمد، طالب بالفرقة الأولى في كلية علوم الحاسب (Computer Science) بجامعة الابتكار. بدأت رحلتي في عالم البرمجة والتقنية بشغف لفهم كيفية عمل الأنظمة من الصفر — بدايةً من البوابات المنطقية وأنظمة العد والعتاد (Hardware)، وصولاً إلى كتابة الخوارزميات وحل المشكلات البرمجية بلغة C++.
-            </p>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="storyPara2">
-              أؤمن بالتعلم العملي المستمر، لذلك أجمع بين الدراسة الأكاديمية والتدريب العملي عبر منصات مثل Cisco Networking Academy و Codewars و GitHub، مع تطوير مهاراتي في تصميم العروض التقديمية والمونتاج لإخراج أي مشروع بأفضل صورة احترافية.
-            </p>
+            <div>
+              <h3 class="font-extrabold text-lg" data-i18n="storyCard1Title">نبذة شخصية وأكاديمية</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="storyCard1Sub">Computer Science Student • Problem Solver</p>
+            </div>
           </div>
 
-          <!-- Quick Info Pills -->
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t border-slate-200/80 dark:border-slate-800">
-            <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60">
-              <span class="block text-[11px] text-slate-500 dark:text-slate-400" data-i18n="pillLocLbl">الموقع</span>
-              <span class="font-bold text-xs sm:text-sm" data-i18n="pillLocVal">مصر (Egypt)</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60">
-              <span class="block text-[11px] text-slate-500 dark:text-slate-400" data-i18n="pillFocusLbl">التركيز الحالي</span>
-              <span class="font-bold text-xs sm:text-sm font-mono text-cyan-600 dark:text-cyan-400">C++ &amp; Networking</span>
-            </div>
-            <div class="col-span-2 sm:col-span-1 p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60">
-              <span class="block text-[11px] text-slate-500 dark:text-slate-400" data-i18n="pillGoalLbl">الهدف</span>
-              <span class="font-bold text-xs sm:text-sm" data-i18n="pillGoalVal">Software Engineer</span>
-            </div>
+          <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="storyPara1">
+            أنا نور الدين محمد، طالب في الفرقة الأولى بكلية علوم الحاسب في جامعة الابتكار. بدأت رحلتي في عالم التكنولوجيا بشغف حقيقي لفهم كيف تعمل البرمجيات والشبكات من الداخل، وليس مجرد استخدامها.
+          </p>
+          <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="storyPara2">
+            أركز حالياً على إتقان أساسيات البرمجة بلغة C++ وبناء التفكير المنطقي من خلال حل المسائل البرمجية، بالتوازي مع دراسة أساسيات الشبكات في Cisco Networking Academy، وتصميم الدوائر الرقمية، والرياضيات الهندسية، مع توثيق كل مشروع وتجربة أتعلمها في هذا البورتفوليو.
+          </p>
+
+          <!-- Highlight Tags -->
+          <div class="pt-2 flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+              <i class="fa-solid fa-code me-1"></i> <span data-i18n="tagCleanCode">كتابة كود منظم</span>
+            </span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <i class="fa-solid fa-brain me-1"></i> <span data-i18n="tagLogic">تفكير منطقي وتحليلي</span>
+            </span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+              <i class="fa-solid fa-rocket me-1"></i> <span data-i18n="tagFastLearner">تعلّم ذاتي مستمر</span>
+            </span>
           </div>
         </div>
 
-        <!-- Learning Focus & Strengths Card -->
-        <div class="glass-card rounded-3xl p-6 sm:p-7 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+        <!-- Focus Areas & Current Goals -->
+        <div class="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 print-card flex flex-col justify-between space-y-5">
           <div>
-            <div class="flex items-center gap-3 mb-5">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-lg">
-                <i class="fa-solid fa-bullseye"></i>
-              </div>
-              <h3 class="font-extrabold text-lg" data-i18n="focusHeading">مجالات اهتمامي</h3>
-            </div>
+            <h3 class="font-extrabold text-lg mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-bullseye text-emerald-500"></i>
+              <span data-i18n="focusTitle">مجالات تركيزي الحالية</span>
+            </h3>
 
             <ul class="space-y-3.5 text-sm">
               <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-lg bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-xs shrink-0 mt-0.5"><i class="fa-solid fa-code"></i></span>
+                <span class="w-7 h-7 rounded-lg bg-cyan-500/15 text-cyan-500 flex items-center justify-center shrink-0 mt-0.5 font-mono text-xs font-bold">01</span>
                 <div>
-                  <span class="font-bold block" data-i18n="focus1Title">البرمجة وحل المشكلات</span>
-                  <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="focus1Sub">كتابة كود منظم بلغة C++ والتدرب على التفكير المنطقي.</span>
+                  <h4 class="font-bold" data-i18n="focus1Title">البرمجة الهيكلية وحل المشكلات</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="focus1Desc">تطبيق الخوارزميات وهياكل البيانات الأساسية بلغة C++.</p>
                 </div>
               </li>
               <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-xs shrink-0 mt-0.5"><i class="fa-solid fa-network-wired"></i></span>
+                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0 mt-0.5 font-mono text-xs font-bold">02</span>
                 <div>
-                  <span class="font-bold block" data-i18n="focus2Title">الشبكات وأنظمة الحاسب</span>
-                  <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="focus2Sub">دراسة أساسيات العتاد والشبكات عبر مسار Cisco.</span>
+                  <h4 class="font-bold" data-i18n="focus2Title">أساسيات الشبكات والعتاد (IT &amp; Networking)</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="focus2Desc">دراسة بروتوكولات الشبكات وتجميع وصيانة الحاسب عبر Cisco NetAcad.</p>
                 </div>
               </li>
               <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-lg bg-purple-500/15 text-purple-500 flex items-center justify-center text-xs shrink-0 mt-0.5"><i class="fa-solid fa-microchip"></i></span>
+                <span class="w-7 h-7 rounded-lg bg-purple-500/15 text-purple-500 flex items-center justify-center shrink-0 mt-0.5 font-mono text-xs font-bold">03</span>
                 <div>
-                  <span class="font-bold block" data-i18n="focus3Title">المنطق الرقمي والرياضيات</span>
-                  <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="focus3Sub">فهم البوابات المنطقية والتفاضل والفيزياء الهندسية.</span>
-                </div>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-500 flex items-center justify-center text-xs shrink-0 mt-0.5"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
-                <div>
-                  <span class="font-bold block" data-i18n="focus4Title">التصميم والعرض الاحترافي</span>
-                  <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="focus4Sub">تصميم العروض والمحتوى المرئي باستخدام Canva و CapCut.</span>
+                  <h4 class="font-bold" data-i18n="focus3Title">تطوير الويب والعرض التقديمي</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="focus3Desc">بناء واجهات ويب حديثة وتقديم مشاريع وعروض أكاديمية احترافية.</p>
                 </div>
               </li>
             </ul>
           </div>
+
+          <div class="p-4 rounded-2xl bg-gradient-to-l from-cyan-500/10 to-emerald-500/10 border border-cyan-500/20">
+            <span class="text-[11px] font-mono font-bold text-cyan-600 dark:text-cyan-400 block mb-1" data-i18n="goalLabel">CURRENT OBJECTIVE</span>
+            <p class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200" data-i18n="goalText">
+              بناء سجل أعمال تقني متكامل يجمع بين التطبيقات البرمجية، مشاريع الجامعة، ومهارات حل المشكلات.
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. MY TOOLS & TECH STACK SHOWCASE -->
-    <section id="tools" class="py-8 reveal-item">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <!-- 3. MY TOOLS & TECH STACK SECTION -->
+    <section id="tools" class="reveal-item">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
           <span class="text-xs font-mono uppercase tracking-wider text-emerald-500 font-bold" data-i18n="secToolsTag">MY TOOLS &amp; WORKFLOW</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1" data-i18n="secToolsTitle">الأدوات والتقنيات اللي بستخدمها (My Tools)</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1" data-i18n="secToolsTitle">الأدوات والتقنيات اللي بستخدمها</h2>
         </div>
 
-        <!-- Category Filter Tabs -->
-        <div class="no-print flex flex-wrap items-center gap-2" id="toolsFilterTabs">
-          <button type="button" onclick="filterTools('all')" data-filter="all" class="tool-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-500 text-white shadow-md shadow-cyan-500/20 transition cursor-pointer" data-i18n="tabAll">الكل (All)</button>
-          <button type="button" onclick="filterTools('dev')" data-filter="dev" class="tool-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-cyan-500/20 transition cursor-pointer" data-i18n="tabDev">البرمجة والتطوير</button>
-          <button type="button" onclick="filterTools('net')" data-filter="net" class="tool-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-cyan-500/20 transition cursor-pointer" data-i18n="tabNet">الشبكات والأنظمة</button>
-          <button type="button" onclick="filterTools('design')" data-filter="design" class="tool-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-cyan-500/20 transition cursor-pointer" data-i18n="tabDesign">التصميم والإنتاجية</button>
+        <!-- Category Filter Buttons -->
+        <div class="no-print flex flex-wrap gap-2">
+          <button onclick="filterTools('all', this)" class="tool-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-cyan-500 text-white shadow-sm transition cursor-pointer" data-i18n="filterAll">الكل</button>
+          <button onclick="filterTools('dev', this)" class="tool-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-cyan-500/20 transition cursor-pointer" data-i18n="filterDev">البرمجة والتطوير</button>
+          <button onclick="filterTools('net', this)" class="tool-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-cyan-500/20 transition cursor-pointer" data-i18n="filterNet">الشبكات والمنطق</button>
+          <button onclick="filterTools('design', this)" class="tool-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-cyan-500/20 transition cursor-pointer" data-i18n="filterDesign">التصميم والإنتاجية</button>
         </div>
       </div>
 
-      <!-- Individual Tool Cards Grid -->
+      <!-- Tools Grid -->
       <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        
         <!-- Tool 1: C++ -->
-        <div data-tool-cat="dev" class="tool-card glass-card rounded-2xl p-5 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <div class="w-11 h-11 rounded-2xl bg-blue-500/15 text-blue-500 flex items-center justify-center font-mono font-black text-base">C++</div>
-              <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400">Language</span>
+        <div data-category="dev" class="tool-card tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition print-card">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center font-mono font-black text-base">
+              C++
             </div>
-            <h3 class="font-extrabold text-base mb-1">C++ Programming</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="toolCppDesc">لغتي الأساسية لكتابة الخوارزميات، هياكل البيانات، وحل مسائل البرمجة في الجامعة.</p>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 font-semibold">Language</span>
           </div>
-          <div class="mt-4 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-500">
-            <span>Core Stack</span>
-            <span class="text-emerald-500 font-bold">Daily Use</span>
-          </div>
+          <h3 class="font-extrabold text-base">C++ Programming</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed" data-i18n="toolCppDesc">
+            لغتي الأساسية في الجامعة لحل المسائل الخوارزمية، الدوال، المصفوفات، وبناء التطبيقات.
+          </p>
         </div>
 
-        <!-- Tool 2: Visual Studio -->
-        <div data-tool-cat="dev" class="tool-card glass-card rounded-2xl p-5 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <div class="w-11 h-11 rounded-2xl bg-purple-500/15 text-purple-500 flex items-center justify-center text-xl"><i class="fa-solid fa-laptop-code"></i></div>
-              <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-purple-500/10 text-purple-600 dark:text-purple-400">IDE</span>
+        <!-- Tool 2: Visual Studio & VS Code -->
+        <div data-category="dev" class="tool-card tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition print-card">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-11 h-11 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-code"></i>
             </div>
-            <h3 class="font-extrabold text-base mb-1">Visual Studio &amp; VS Code</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="toolVsDesc">بيئة التطوير الرئيسية لكتابة وتصحيح (Debugging) مشاريع C++ وتطوير صفحات الويب.</p>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold">IDE &amp; Editor</span>
           </div>
-          <div class="mt-4 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-500">
-            <span>Code Editor</span>
-            <span class="text-emerald-500 font-bold">Daily Use</span>
-          </div>
+          <h3 class="font-extrabold text-base">Visual Studio &amp; VS Code</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed" data-i18n="toolVsDesc">
+            بيئة التطوير الأساسية لكتابة واختبار أكواد C++ وتطوير صفحات الويب بسرعة ودقة.
+          </p>
         </div>
 
         <!-- Tool 3: Git & GitHub -->
-        <div data-tool-cat="dev" class="tool-card glass-card rounded-2xl p-5 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <div class="w-11 h-11 rounded-2xl bg-slate-500/15 text-slate-800 dark:text-white flex items-center justify-center text-xl"><i class="fa-brands fa-github"></i></div>
-              <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-slate-500/10 text-slate-600 dark:text-slate-300">Version Control</span>
+        <div data-category="dev" class="tool-card tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-slate-400 transition print-card">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-11 h-11 rounded-xl bg-slate-500/15 text-slate-700 dark:text-slate-200 flex items-center justify-center text-xl">
+              <i class="fa-brands fa-github"></i>
             </div>
-            <h3 class="font-extrabold text-base mb-1">Git &amp; GitHub</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="toolGitDesc">لحفظ الأكواد والمشاريع البرمجية، إدارة الإصدارات، ومشاركة أعمالي بشكل منظم.</p>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-slate-500/10 text-slate-600 dark:text-slate-300 font-semibold">Version Control</span>
           </div>
-          <div class="mt-4 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-500">
-            <span>Repositories</span>
-            <span class="text-cyan-500 font-bold">Active</span>
-          </div>
+          <h3 class="font-extrabold text-base">Git &amp; GitHub</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed" data-i18n="toolGitDesc">
+            حفظ الأكواد والمشاريع البرمجية أونلاين وتنظيم الإصدارات ومشاركة الكود باحترافية.
+          </p>
         </div>
 
-        <!-- Tool 4: Codewars -->
-        <div data-tool-cat="dev" class="tool-card glass-card rounded-2xl p-5 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <div class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-xl"><i class="fa-solid fa-fire-flame-curved"></i></div>
-              <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400">Practice</span>
+        <!-- Tool 4: Codewars & Problem Solving -->
+        <div data-category="dev" class="tool-card tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-rose-500/50 transition print-card">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-11 h-11 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-terminal"></i>
             </div>
-            <h3 class="font-extrabold text-base mb-1">Codewars</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="toolCwDesc">منصة التدريب اليومي على تحديات البرمجة وتطوير سرعة التفكير المنطقي.</p>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 font-semibold">Practice</span>
           </div>
-          <div class="mt-4 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-500">
-            <span>Problem Solving</span>
-            <span class="text-cyan-500 font-bold">Training</span>
-          </div>
+          <h3 class="font-extrabold text-base">Codewars &amp; Online Judges</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed" data-i18n="toolCwDesc">
+            التدريب المستمر على التحديات البرمجية لتحسين سرعة التفكير وكتابة حلول فعّالة.
+          </p>
         </div>
 
-        <!-- Tool 5: Cisco NetAcad -->
-        <div data-tool-cat="net" class="tool-card glass-card rounded-2xl p-5 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-xl"><i class="fa-solid fa-network-wired"></i></div>
-              <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Networking</span>
+        <!-- Tool 5: Cisco Packet Tracer / NetAcad -->
+        <div data-category="net" class="tool-card tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-teal-500/50 transition print-card">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-11 h-11 rounded-xl bg-teal-500/15 text-teal-500 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-network-wired"></i>
             </div>
-            <h3 class="font-extrabold text-base mb-1">Cisco NetAcad</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="toolCiscoDesc">دراسة أساسيات عتاد الحاسب والشبكات والتطبيق العملي على المعامل التفاعلية.</p>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 font-semibold">Networking</span>
           </div>
-          <div class="mt-4 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-500">
-            <span>Hardware &amp; Net</span>
-            <span class="text-emerald-500 font-bold">Certified Track</span>
-          </div>
+          <h3 class="font-extrabold text-base">Cisco NetAcad &amp; Packet Tracer</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed" data-i18n="toolCiscoDesc">
+            محاكاة الشبكات، فهم عناوين الـ IP، وتطبيق أساسيات الـ IT والشبكات عملياً.
+          </p>
         </div>
 
         <!-- Tool 6: Digital Logic Simulators -->
-        <div data-tool-cat="net" class="tool-card glass-card rounded-2xl p-5 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <div class="w-11 h-11 rounded-2xl bg-teal-500/15 text-teal-500 flex items-center justify-center text-xl"><i class="fa-solid fa-microchip"></i></div>
-              <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-teal-500/10 text-teal-600 dark:text-teal-400">Logic</span>
+        <div data-category="net" class="tool-card tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition print-card">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-microchip"></i>
             </div>
-            <h3 class="font-extrabold text-base mb-1">Digital Logic &amp; Binary</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="toolLogicDesc">تصميم واختبار الدوائر المنطقية (Logic Gates) والتحويل بين أنظمة العد المختلفة.</p>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold">Hardware Logic</span>
           </div>
-          <div class="mt-4 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-500">
-            <span>Architecture</span>
-            <span class="text-cyan-500 font-bold">Academic</span>
-          </div>
+          <h3 class="font-extrabold text-base">Digital Logic &amp; Logisim</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed" data-i18n="toolLogicDesc">
+            تصميم واختبار البوابات المنطقية (Logic Gates) وجداول الحقيقة والدوائر التوافقية.
+          </p>
         </div>
 
         <!-- Tool 7: Canva -->
-        <div data-tool-cat="design" class="tool-card glass-card rounded-2xl p-5 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-xl"><i class="fa-solid fa-palette"></i></div>
-              <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">Design</span>
+        <div data-category="design" class="tool-card tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition print-card">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-palette"></i>
             </div>
-            <h3 class="font-extrabold text-base mb-1">Canva</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="toolCanvaDesc">تصميم العروض التقديمية الجامعية، البوسترات، والملخصات البصرية بأسلوب عصري.</p>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-semibold">Visual Design</span>
           </div>
-          <div class="mt-4 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-500">
-            <span>Visual Design</span>
-            <span class="text-emerald-500 font-bold">Pro Workflow</span>
-          </div>
+          <h3 class="font-extrabold text-base">Canva</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed" data-i18n="toolCanvaDesc">
+            تصميم البوسترات الأكاديمية، الشرائح التقديمية، والهوية البصرية للمشاريع الجامعية.
+          </p>
         </div>
 
-        <!-- Tool 8: CapCut & MS Office -->
-        <div data-tool-cat="design" class="tool-card glass-card rounded-2xl p-5 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-xl"><i class="fa-solid fa-film"></i></div>
-              <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400">Media &amp; Docs</span>
+        <!-- Tool 8: CapCut & Office Suite -->
+        <div data-category="design" class="tool-card tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition print-card">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-500 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
             </div>
-            <h3 class="font-extrabold text-base mb-1">CapCut &amp; MS Office</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="toolOfficeDesc">مونتاج الفيديوهات التعليمية وإعداد التقارير والأبحاث الجامعية عبر Word و PowerPoint.</p>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 font-semibold">Media &amp; Docs</span>
           </div>
-          <div class="mt-4 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-500">
-            <span>Productivity</span>
-            <span class="text-cyan-500 font-bold">Essential</span>
-          </div>
+          <h3 class="font-extrabold text-base">CapCut &amp; MS Office</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed" data-i18n="toolOfficeDesc">
+            إعداد التقارير الأكاديمية، العروض التقديمية، ومونتاج الفيديوهات التوضيحية للمشاريع.
+          </p>
         </div>
-
       </div>
     </section>
 
-    <!-- 3. ACCOUNTS, LINKS & CONTACT NUMBERS SECTION -->
-    <section id="accounts" class="py-8 reveal-item">
+    <!-- 4. ACCOUNTS, LINKS & CONTACT NUMBERS SECTION -->
+    <section id="accounts" class="reveal-item">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
           <span class="text-xs font-mono uppercase tracking-wider text-cyan-500 font-bold" data-i18n="secAccountsTag">CONNECT &amp; PROFILES</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold mt-1" data-i18n="secAccountsTitle">حساباتي الرسمية ولينكات التواصل</h2>
         </div>
-        <button onclick="requestProtectedAction('edit')" class="no-print self-start sm:self-auto px-4 py-2 rounded-xl text-xs font-bold bg-slate-200/80 dark:bg-slate-800 hover:bg-cyan-500/20 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition flex items-center gap-2 cursor-pointer">
-          <i class="fa-solid fa-lock text-cyan-500"></i>
-          <span data-i18n="btnCustomizeLinks">تعديل البيانات (محمي بكلمة مرور)</span>
+        <button onclick="openEditModal()" class="owner-only-control hidden no-print self-start sm:self-auto px-4 py-2 rounded-xl text-xs font-bold bg-slate-200/80 dark:bg-slate-800 hover:bg-cyan-500/20 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-pen-to-square text-cyan-500"></i>
+          <span data-i18n="btnCustomizeLinks">تعديل البيانات</span>
         </button>
       </div>
 
-      <!-- Contact & Accounts Cards Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-
-        <!-- 1. Email -->
-        <div class="glass-card rounded-2xl p-5 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-          <div class="flex items-start justify-between gap-3 mb-4">
+        <!-- Phone / WhatsApp Card (Verified Number: +20 106 123 4478) -->
+        <div id="phoneCard" class="tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition flex flex-col justify-between gap-4 print-card">
+          <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-xl">
-                <i class="fa-solid fa-envelope"></i>
-              </div>
-              <div>
-                <h3 class="font-bold text-base">Gmail / Email</h3>
-                <p id="display-email" class="text-xs font-mono text-slate-500 dark:text-slate-400 break-all" dir="ltr">ethar0nour12345@gmail.com</p>
-              </div>
-            </div>
-            <button onclick="copyValue('display-email')" class="no-print p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-cyan-500/20 text-slate-500 hover:text-cyan-400 transition cursor-pointer" title="نسخ الإيميل">
-              <i class="fa-regular fa-copy"></i>
-            </button>
-          </div>
-          <a id="link-email" href="mailto:ethar0nour12345@gmail.com" class="w-full py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-bold text-center transition flex items-center justify-center gap-2">
-            <span data-i18n="actSendEmail">إرسال رسالة</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-          </a>
-        </div>
-
-        <!-- 2. GitHub -->
-        <div class="glass-card rounded-2xl p-5 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-          <div class="flex items-start justify-between gap-3 mb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-slate-500/15 text-slate-800 dark:text-white flex items-center justify-center text-xl">
-                <i class="fa-brands fa-github"></i>
-              </div>
-              <div>
-                <h3 class="font-bold text-base">GitHub</h3>
-                <p id="display-github" class="text-xs font-mono text-slate-500 dark:text-slate-400" dir="ltr">@ethar0nour12345-creator</p>
-              </div>
-            </div>
-            <button onclick="copyText('https://github.com/ethar0nour12345-creator')" class="no-print p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-cyan-500/20 text-slate-500 hover:text-cyan-400 transition cursor-pointer" title="نسخ رابط GitHub">
-              <i class="fa-regular fa-copy"></i>
-            </button>
-          </div>
-          <a href="https://github.com/ethar0nour12345-creator" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-slate-800 dark:bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold text-center transition flex items-center justify-center gap-2">
-            <span data-i18n="actOpenProfile">فتح الحساب</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-          </a>
-        </div>
-
-        <!-- 3. LinkedIn -->
-        <div class="glass-card rounded-2xl p-5 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-          <div class="flex items-start justify-between gap-3 mb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-500 flex items-center justify-center text-xl">
-                <i class="fa-brands fa-linkedin-in"></i>
-              </div>
-              <div>
-                <h3 class="font-bold text-base">LinkedIn</h3>
-                <p id="display-linkedin-name" class="text-xs font-inter text-slate-500 dark:text-slate-400">Nour Mohamed</p>
-              </div>
-            </div>
-            <button onclick="copyHref('link-linkedin')" class="no-print p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-cyan-500/20 text-slate-500 hover:text-cyan-400 transition cursor-pointer" title="نسخ رابط LinkedIn">
-              <i class="fa-regular fa-copy"></i>
-            </button>
-          </div>
-          <a id="link-linkedin" href="https://www.linkedin.com/search/results/all/?keywords=Nour%20Mohamed" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-600 dark:text-sky-400 text-xs font-bold text-center transition flex items-center justify-center gap-2">
-            <span data-i18n="actOpenLinkedIn">عرض الحساب</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-          </a>
-        </div>
-
-        <!-- 4. Phone / WhatsApp (Verified: 01061234478) -->
-        <div class="glass-card rounded-2xl p-5 bg-white/90 dark:bg-slate-900/75 border border-emerald-500/30 dark:border-emerald-500/30 flex flex-col justify-between">
-          <div class="flex items-start justify-between gap-3 mb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-xl">
+              <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-xl">
                 <i class="fa-brands fa-whatsapp"></i>
               </div>
               <div>
-                <h3 class="font-bold text-base" data-i18n="cardPhoneTitle">الهاتف / واتساب</h3>
-                <p id="display-phone" class="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-bold" dir="ltr">+20 106 123 4478</p>
+                <h3 class="font-bold text-base" data-i18n="cardPhoneTitle">رقم الهاتف / واتساب</h3>
+                <p id="displayPhone" dir="ltr" class="text-xs font-mono text-slate-600 dark:text-slate-300 mt-0.5">+20 106 123 4478</p>
               </div>
             </div>
-            <button onclick="copyValue('display-phone')" class="no-print p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-cyan-500/20 text-slate-500 hover:text-cyan-400 transition cursor-pointer" title="نسخ الرقم">
+          </div>
+          <div class="no-print flex items-center gap-2">
+            <a id="whatsappLink" href="https://wa.me/201061234478" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs font-bold text-center transition">
+              <i class="fa-brands fa-whatsapp me-1"></i> <span data-i18n="btnWhatsapp">واتساب</span>
+            </a>
+            <a id="telLink" href="tel:+201061234478" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition" title="اتصال">
+              <i class="fa-solid fa-phone"></i>
+            </a>
+            <button onclick="copyField('phone')" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition cursor-pointer" title="نسخ الرقم">
               <i class="fa-regular fa-copy"></i>
             </button>
           </div>
-          <div class="flex gap-2">
-            <a id="link-phone" href="https://wa.me/201061234478" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs font-bold text-center transition flex items-center justify-center gap-1.5">
-              <i class="fa-brands fa-whatsapp text-sm"></i>
-              <span data-i18n="actOpenWhatsapp">واتساب مباشر</span>
+        </div>
+
+        <!-- Email Card -->
+        <div class="tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-rose-500/50 transition flex flex-col justify-between gap-4 print-card">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 shrink-0 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-bold text-base" data-i18n="cardEmailTitle">البريد الإلكتروني</h3>
+                <p id="displayEmail" class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5">ethar0nour12345@gmail.com</p>
+              </div>
+            </div>
+          </div>
+          <div class="no-print flex items-center gap-2">
+            <a id="emailHref" href="mailto:ethar0nour12345@gmail.com" class="flex-1 py-2 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 text-xs font-bold text-center transition">
+              <i class="fa-solid fa-paper-plane me-1"></i> <span data-i18n="btnSendEmail">إرسال رسالة</span>
             </a>
-            <a id="link-call" href="tel:+201061234478" class="px-3.5 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-600 dark:text-cyan-400 text-xs font-bold flex items-center justify-center transition" title="اتصال هاتفي">
-              <i class="fa-solid fa-phone text-xs"></i>
-            </a>
+            <button onclick="copyField('email')" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition cursor-pointer" title="نسخ البريد">
+              <i class="fa-regular fa-copy"></i>
+            </button>
           </div>
         </div>
 
-        <!-- 5. Discord -->
-        <div class="glass-card rounded-2xl p-5 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-          <div class="flex items-start justify-between gap-3 mb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center text-xl">
+        <!-- GitHub Card -->
+        <div class="tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-slate-400 transition flex flex-col justify-between gap-4 print-card">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 shrink-0 rounded-xl bg-slate-500/15 text-slate-700 dark:text-slate-200 flex items-center justify-center text-xl">
+                <i class="fa-brands fa-github"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-bold text-base">GitHub</h3>
+                <p id="displayGithub" class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5">@ethar0nour12345-creator</p>
+              </div>
+            </div>
+          </div>
+          <div class="no-print flex items-center gap-2">
+            <a id="githubHref" href="https://github.com/ethar0nour12345-creator" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-slate-500/15 hover:bg-slate-500/25 text-slate-800 dark:text-slate-200 text-xs font-bold text-center transition">
+              <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> <span data-i18n="btnOpenProfile">فتح الحساب</span>
+            </a>
+            <button onclick="copyField('github')" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition cursor-pointer" title="نسخ الرابط">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- LinkedIn Card -->
+        <div class="tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 transition flex flex-col justify-between gap-4 print-card">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 shrink-0 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center text-xl">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-bold text-base">LinkedIn</h3>
+                <p id="displayLinkedin" class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5">Nour Mohamed</p>
+              </div>
+            </div>
+          </div>
+          <div class="no-print flex items-center gap-2">
+            <a id="linkedinHref" href="https://www.linkedin.com/search/results/all/?keywords=Nour%20Mohamed" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-600 dark:text-sky-400 text-xs font-bold text-center transition">
+              <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> <span data-i18n="btnOpenProfile">فتح الحساب</span>
+            </a>
+            <button onclick="copyField('linkedin')" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition cursor-pointer" title="نسخ الرابط">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Discord Card -->
+        <div class="tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between gap-4 print-card">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 shrink-0 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center text-xl">
                 <i class="fa-brands fa-discord"></i>
               </div>
-              <div>
+              <div class="min-w-0">
                 <h3 class="font-bold text-base">Discord</h3>
-                <p id="display-discord" class="text-xs font-mono text-slate-500 dark:text-slate-400" dir="ltr">@nour080880</p>
+                <p id="displayDiscord" class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5">@nour080880</p>
               </div>
             </div>
-            <button onclick="copyValue('display-discord')" class="no-print p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-cyan-500/20 text-slate-500 hover:text-cyan-400 transition cursor-pointer" title="نسخ يوزر ديسكورد">
-              <i class="fa-regular fa-copy"></i>
+          </div>
+          <div class="no-print flex items-center gap-2">
+            <button onclick="copyField('discord')" class="flex-1 py-2 px-3 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-600 dark:text-indigo-400 text-xs font-bold text-center transition cursor-pointer">
+              <i class="fa-regular fa-copy me-1"></i> <span data-i18n="btnCopyUser">نسخ اسم المستخدم</span>
             </button>
           </div>
-          <button onclick="copyValue('display-discord')" class="w-full py-2.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-600 dark:text-indigo-400 text-xs font-bold text-center transition flex items-center justify-center gap-2 cursor-pointer">
-            <i class="fa-regular fa-copy"></i>
-            <span data-i18n="actCopyUser">نسخ اليوزر</span>
-          </button>
         </div>
 
-        <!-- 6. Instagram -->
-        <div class="glass-card rounded-2xl p-5 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-          <div class="flex items-start justify-between gap-3 mb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-pink-500/15 text-pink-500 flex items-center justify-center text-xl">
+        <!-- Instagram Card -->
+        <div class="tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-pink-500/50 transition flex flex-col justify-between gap-4 print-card">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 shrink-0 rounded-xl bg-pink-500/15 text-pink-500 flex items-center justify-center text-xl">
                 <i class="fa-brands fa-instagram"></i>
               </div>
-              <div>
+              <div class="min-w-0">
                 <h3 class="font-bold text-base">Instagram</h3>
-                <p id="display-instagram" class="text-xs font-mono text-slate-500 dark:text-slate-400" dir="ltr">@tx.nour</p>
+                <p id="displayInstagram" class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5">@tx.nour</p>
               </div>
             </div>
-            <button onclick="copyText('https://instagram.com/tx.nour')" class="no-print p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-cyan-500/20 text-slate-500 hover:text-cyan-400 transition cursor-pointer" title="نسخ رابط انستجرام">
+          </div>
+          <div class="no-print flex items-center gap-2">
+            <a id="instagramHref" href="https://instagram.com/tx.nour" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 text-pink-600 dark:text-pink-400 text-xs font-bold text-center transition">
+              <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> <span data-i18n="btnOpenProfile">فتح الحساب</span>
+            </a>
+            <button onclick="copyField('instagram')" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition cursor-pointer" title="نسخ الحساب">
               <i class="fa-regular fa-copy"></i>
             </button>
           </div>
-          <a id="link-instagram" href="https://instagram.com/tx.nour" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 text-pink-600 dark:text-pink-400 text-xs font-bold text-center transition flex items-center justify-center gap-2">
-            <span data-i18n="actOpenProfile">فتح الحساب</span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-          </a>
         </div>
-
       </div>
+
+      <!-- Custom User-Added Links Container -->
+      <div id="customLinksContainer" class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 hidden"></div>
     </section>
 
-    <!-- 3. TECHNICAL & ACADEMIC SKILLS SECTION -->
-    <section id="skills" class="py-8 reveal-item">
+    <!-- 5. TECHNICAL SKILLS & COURSEWORK PROGRESS SECTION -->
+    <section id="skills" class="reveal-item">
       <div class="mb-6">
-        <span class="text-xs font-mono uppercase tracking-wider text-emerald-500 font-bold" data-i18n="secSkillsTag">SKILLS &amp; STACK</span>
+        <span class="text-xs font-mono uppercase tracking-wider text-emerald-500 font-bold" data-i18n="secSkillsTag">SKILLS &amp; COMPETENCIES</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold mt-1" data-i18n="secSkillsTitle">المهارات التقنية والأكاديمية</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        
-        <!-- Category 1: Programming & Development Tools -->
-        <div class="glass-card rounded-2xl p-6 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800">
-          <div class="flex items-center justify-between gap-3 mb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-lg">
-                <i class="fa-solid fa-code"></i>
-              </div>
-              <h3 class="font-bold text-lg" data-i18n="skillCat1">البرمجة وأدوات التطوير</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Programming & CS Fundamentals -->
+        <div class="tilt-card p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 space-y-4 print-card">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center">
+              <i class="fa-solid fa-code"></i>
             </div>
-            <span class="text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400">85%</span>
+            <h3 class="font-bold text-lg" data-i18n="skillCat1">البرمجة وأساسيات علوم الحاسب</h3>
           </div>
-          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mb-4">
-            <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-cyan-500 to-teal-400" data-width="85%"></div>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">C++ Programming</span>
-            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Problem Solving</span>
-            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Visual Studio</span>
-            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Git &amp; GitHub</span>
-            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Codewars</span>
+
+          <div class="space-y-3 text-sm">
+            <div>
+              <div class="flex justify-between font-semibold mb-1">
+                <span>C++ &amp; Problem Solving</span>
+                <span class="font-mono text-cyan-500">90%</span>
+              </div>
+              <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-emerald-400 skill-bar-fill" style="--target-width: 90%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-semibold mb-1">
+                <span>Digital Logic &amp; Boolean Algebra</span>
+                <span class="font-mono text-cyan-500">85%</span>
+              </div>
+              <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-emerald-400 skill-bar-fill" style="--target-width: 85%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-semibold mb-1">
+                <span>Calculus &amp; Discrete Math</span>
+                <span class="font-mono text-cyan-500">82%</span>
+              </div>
+              <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-emerald-400 skill-bar-fill" style="--target-width: 82%"></div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Category 2: Networking & Computer Systems -->
-        <div class="glass-card rounded-2xl p-6 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800">
-          <div class="flex items-center justify-between gap-3 mb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-lg">
-                <i class="fa-solid fa-network-wired"></i>
-              </div>
-              <h3 class="font-bold text-lg" data-i18n="skillCat2">الشبكات وأساسيات الحاسب</h3>
+        <!-- Networking, IT & Creative Design -->
+        <div class="tilt-card p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 space-y-4 print-card">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
+              <i class="fa-solid fa-network-wired"></i>
             </div>
-            <span class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">80%</span>
+            <h3 class="font-bold text-lg" data-i18n="skillCat2">الشبكات والتصميم البصري</h3>
           </div>
-          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mb-4">
-            <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-emerald-500 to-lime-400" data-width="80%"></div>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Cisco Networking Academy</span>
-            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Computer Hardware Basics</span>
-            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Digital Logic &amp; Gates</span>
-            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Numbering Systems</span>
+
+          <div class="space-y-3 text-sm">
+            <div>
+              <div class="flex justify-between font-semibold mb-1">
+                <span>Cisco Networking &amp; IT Essentials</span>
+                <span class="font-mono text-emerald-500">88%</span>
+              </div>
+              <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 skill-bar-fill" style="--target-width: 88%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-semibold mb-1">
+                <span>Git &amp; GitHub Version Control</span>
+                <span class="font-mono text-emerald-500">80%</span>
+              </div>
+              <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 skill-bar-fill" style="--target-width: 80%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-semibold mb-1">
+                <span>Visual Design (Canva, CapCut &amp; UI)</span>
+                <span class="font-mono text-emerald-500">92%</span>
+              </div>
+              <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 skill-bar-fill" style="--target-width: 92%"></div>
+              </div>
+            </div>
           </div>
         </div>
-
-        <!-- Category 3: Mathematics, Sciences & Core Subjects -->
-        <div class="glass-card rounded-2xl p-6 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800">
-          <div class="flex items-center justify-between gap-3 mb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-500 flex items-center justify-center text-lg">
-                <i class="fa-solid fa-square-root-variable"></i>
-              </div>
-              <h3 class="font-bold text-lg" data-i18n="skillCat3">الرياضيات والعلوم والمقررات الجامعية</h3>
-            </div>
-            <span class="text-xs font-mono font-bold text-purple-600 dark:text-purple-400">82%</span>
-          </div>
-          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mb-4">
-            <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-purple-500 to-indigo-400" data-width="82%"></div>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">Calculus &amp; Differential</span>
-            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Physics</span>
-            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Human Rights</span>
-            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Entrepreneurship</span>
-          </div>
-        </div>
-
-        <!-- Category 4: Design, Media & Productivity -->
-        <div class="glass-card rounded-2xl p-6 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800">
-          <div class="flex items-center justify-between gap-3 mb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-lg">
-                <i class="fa-solid fa-palette"></i>
-              </div>
-              <h3 class="font-bold text-lg" data-i18n="skillCat4">التصميم والإنتاجية</h3>
-            </div>
-            <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">88%</span>
-          </div>
-          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mb-4">
-            <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-amber-500 to-orange-400" data-width="88%"></div>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">Canva Design</span>
-            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">CapCut Video Editing</span>
-            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Microsoft Office</span>
-            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Academic Presentations</span>
-          </div>
-        </div>
-
       </div>
     </section>
 
-    <!-- 4. ACADEMIC PROJECTS & COURSEWORK PORTFOLIO SHOWCASE -->
-    <section id="projects" class="py-8 reveal-item">
+    <!-- 6. PORTFOLIO SHOWCASE / COURSEWORK & PROJECTS -->
+    <section id="projects" class="reveal-item">
       <div class="mb-6">
         <span class="text-xs font-mono uppercase tracking-wider text-cyan-500 font-bold" data-i18n="secProjTag">ACADEMIC PORTFOLIO</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1" data-i18n="secProjTitle">أعمالي وتطبيقاتي الجامعية</h2>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1" data-i18n="secProjTitle">أعمالي وتطبيقاتي الأكاديمية</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        
         <!-- Project 1 -->
-        <article class="glass-card rounded-2xl p-6 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 text-xs font-mono font-bold">C++ / Problem Solving</span>
+        <article class="tilt-card p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4 print-card">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/15 text-cyan-500">C++ / Algorithms</span>
               <i class="fa-solid fa-terminal text-slate-400"></i>
             </div>
-            <h3 class="font-bold text-lg mb-2" data-i18n="proj1Title">تطبيقات وحلول برمجية بلغة C++</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4" data-i18n="proj1Desc">
-              مجموعة من البرامج والتدريبات العملية لحل المسائل المنطقية والرياضية باستخدام C++ (Loops, Arrays, Functions, OOP Basics) عبر Visual Studio و Codewars.
+            <h3 class="font-bold text-lg" data-i18n="proj1Title">تطبيقات وحلول برمجية بلغة C++</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="proj1Desc">
+              مجموعة من البرامج والمسائل الخوارزمية (Functions, Arrays, Control Flow) المنفذة ضمن مقررات علوم الحاسب وتحديات Codewars لتطوير التفكير المنطقي.
             </p>
           </div>
-          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
-            <span>Visual Studio • Git</span>
-            <span class="text-emerald-500 font-bold">Active</span>
+          <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+            <span>CS101 • Structured Programming</span>
+            <a href="https://github.com/ethar0nour12345-creator" target="_blank" rel="noopener noreferrer" class="no-print text-cyan-500 font-bold hover:underline">GitHub &rarr;</a>
           </div>
         </article>
 
         <!-- Project 2 -->
-        <article class="glass-card rounded-2xl p-6 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-mono font-bold">Cisco NetAcad</span>
+        <article class="tilt-card p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4 print-card">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-500">Cisco NetAcad</span>
               <i class="fa-solid fa-server text-slate-400"></i>
             </div>
-            <h3 class="font-bold text-lg mb-2" data-i18n="proj2Title">معامل أساسيات العتاد والشبكات</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4" data-i18n="proj2Desc">
-              تطبيقات مسار Computer Hardware Basics من أكاديمية سيسكو (Cisco)، وتشمل مكونات الحاسب الداخلية، أنظمة التشغيل، وتوصيل الشبكات الأساسية واستكشاف الأعطال.
+            <h3 class="font-bold text-lg" data-i18n="proj2Title">أساسيات الشبكات وعتاد الحاسب</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="proj2Desc">
+              تدريبات عملية على مكونات الحاسب (Hardware &amp; Software)، بروتوكولات الشبكات، وإعدادات الاتصال الأساسية ضمن منهج Cisco Networking Academy.
             </p>
           </div>
-          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
-            <span>Cisco Packet Tracer / Labs</span>
-            <span class="text-cyan-500 font-bold">Certified Track</span>
+          <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+            <span>IT &amp; Networking Labs</span>
+            <span class="text-emerald-500 font-bold">Completed</span>
           </div>
         </article>
 
         <!-- Project 3 -->
-        <article class="glass-card rounded-2xl p-6 bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-purple-500/15 text-purple-600 dark:text-purple-400 text-xs font-mono font-bold">Digital Logic &amp; Courses</span>
+        <article class="tilt-card p-6 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4 print-card">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-purple-500/15 text-purple-500">Logic &amp; Design</span>
               <i class="fa-solid fa-microchip text-slate-400"></i>
             </div>
-            <h3 class="font-bold text-lg mb-2" data-i18n="proj3Title">أنظمة العد، المنطق الرقمي ومقررات الكلية</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4" data-i18n="proj3Desc">
-              ملخصات وتطبيقات عملية في التحويل بين أنظمة العد (Binary, Octal, Decimal, Hexadecimal) وتبسيط البوابات المنطقية (Logic Gates) ضمن مقررات الفرقة الأولى والرياضيات والفيزياء وحقوق الإنسان وريادة الأعمال.
+            <h3 class="font-bold text-lg" data-i18n="proj3Title">الدوائر المنطقية والتصميم البصري</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="proj3Desc">
+              تصميم وتحليل البوابات المنطقية (Logic Gates) وجداول الحقيقة، بجانب إعداد العروض التقديمية والبوسترات الأكاديمية بشكل احترافي.
             </p>
           </div>
-          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
-            <span>CS Level 1 • Coursework</span>
-            <span class="text-purple-500 font-bold">Coursework</span>
+          <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+            <span>Digital Logic &amp; Visuals</span>
+            <span class="text-purple-500 font-bold">Portfolio</span>
           </div>
         </article>
+      </div>
+    </section>
 
+    <!-- 7. DIRECT MESSAGE FORM SECTION ("Send Me a Message") -->
+    <section id="contact-form" class="reveal-item no-print">
+      <div class="max-w-2xl mx-auto rounded-3xl p-6 sm:p-10 bg-white/95 dark:bg-[#0b1220]/90 border border-slate-200 dark:border-slate-800 shadow-2xl backdrop-blur-md">
+        <div class="text-center space-y-2 mb-8">
+          <span class="text-xs font-mono uppercase tracking-[0.2em] text-cyan-500 font-bold" data-i18n="msgKicker">HAVE SOMETHING IN MIND?</span>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight">
+            <span data-i18n="msgTitlePrefix">أرسل لي</span>
+            <span class="text-cyan-500" data-i18n="msgTitleHighlight">رسالة</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed" data-i18n="msgSubtitle">
+            املأ البيانات التالية وسيتم فتح تطبيق البريد الإلكتروني أو واتساب برسالتك جاهزة للإرسال مباشرة.
+          </p>
+        </div>
+
+        <form id="directMessageForm" onsubmit="handleDirectMessageSubmit(event)" class="space-y-4">
+          <!-- Your Name -->
+          <div>
+            <label for="senderName" class="block text-xs sm:text-sm font-bold mb-1.5 text-slate-700 dark:text-slate-200" data-i18n="lblSenderName">الاسم بالكامل</label>
+            <input type="text" id="senderName" required placeholder="اكتب اسمك هنا..." data-i18n-placeholder="phSenderName" class="w-full px-4 py-3 rounded-xl bg-slate-100/90 dark:bg-[#111827] border border-slate-300 dark:border-slate-700/80 text-sm focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition" />
+          </div>
+
+          <!-- Your Email -->
+          <div>
+            <label for="senderEmail" class="block text-xs sm:text-sm font-bold mb-1.5 text-slate-700 dark:text-slate-200" data-i18n="lblSenderEmail">البريد الإلكتروني</label>
+            <input type="email" id="senderEmail" required dir="ltr" placeholder="Enter your email" data-i18n-placeholder="phSenderEmail" class="w-full px-4 py-3 rounded-xl bg-slate-100/90 dark:bg-[#111827] border border-slate-300 dark:border-slate-700/80 text-sm font-mono focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition" />
+          </div>
+
+          <!-- Subject -->
+          <div>
+            <label for="senderSubject" class="block text-xs sm:text-sm font-bold mb-1.5 text-slate-700 dark:text-slate-200" data-i18n="lblSenderSubject">الموضوع</label>
+            <input type="text" id="senderSubject" required placeholder="بخصوص ماذا هذه الرسالة؟" data-i18n-placeholder="phSenderSubject" class="w-full px-4 py-3 rounded-xl bg-slate-100/90 dark:bg-[#111827] border border-slate-300 dark:border-slate-700/80 text-sm focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition" />
+          </div>
+
+          <!-- Your Message -->
+          <div>
+            <label for="senderMessage" class="block text-xs sm:text-sm font-bold mb-1.5 text-slate-700 dark:text-slate-200" data-i18n="lblSenderMessage">رسالتك</label>
+            <textarea id="senderMessage" rows="4" required placeholder="اكتب رسالتك هنا..." data-i18n-placeholder="phSenderMessage" class="w-full px-4 py-3 rounded-xl bg-slate-100/90 dark:bg-[#111827] border border-slate-300 dark:border-slate-700/80 text-sm focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition resize-y"></textarea>
+          </div>
+
+          <!-- Submit Buttons -->
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button type="submit" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-sky-500/25 transition flex items-center justify-center gap-2 cursor-pointer">
+              <span data-i18n="btnSendMsg">إرسال الرسالة</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </button>
+
+            <button type="button" onclick="sendDirectMessageViaWhatsapp()" class="px-5 py-3.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span data-i18n="btnSendWhatsappMsg">إرسال عبر واتساب</span>
+            </button>
+          </div>
+        </form>
       </div>
     </section>
 
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-    <div class="max-w-6xl mx-auto px-4">
-      <p class="font-bold text-slate-700 dark:text-slate-200 mb-1">
-        نور الدين محمد | Nour Eldien Mohamed — <span class="font-mono text-cyan-600 dark:text-cyan-400">ID: 26030073</span>
-      </p>
-      <p data-i18n="footerUni">كلية علوم الحاسب • جامعة الابتكار (Innovation University)</p>
-    </div>
+  <!-- Footer (Clean: Name, Faculty, University only — No ID) -->
+  <footer class="relative z-10 border-t border-slate-200 dark:border-slate-800/80 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p class="font-semibold">
+      <span data-i18n="footerCopy">نور الدين محمد — كلية علوم الحاسب • جامعة الابتكار</span>
+    </p>
   </footer>
 
-  <!-- Password Lock Modal -->
-  <div id="passwordModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
-    <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-shield-halved text-cyan-500"></i>
-          <h3 class="font-extrabold text-base" data-i18n="pwdTitle">منطقة محمية — أدخل كلمة المرور</h3>
+  <!-- PASSWORD PROTECTION MODAL -->
+  <div id="passwordModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base" data-i18n="pwdTitle">تحقق من الهوية</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="pwdSub">مخصص لصاحب البورتفوليو فقط</p>
+          </div>
         </div>
-        <button onclick="closePasswordModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-500/20 text-slate-500 hover:text-rose-500 flex items-center justify-center transition cursor-pointer">
+        <button onclick="closePasswordModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-500/20 hover:text-rose-500 flex items-center justify-center transition cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <form onsubmit="verifyAdminPassword(event)" class="p-6 space-y-4">
-        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed" data-i18n="pwdDesc">
-          التعديل على بيانات البورتفوليو أو الصورة الشخصية مخصص لصاحب الموقع فقط.
-        </p>
-
+      <form onsubmit="verifyAdminPassword(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold mb-1.5" data-i18n="pwdLabel">كلمة المرور (Password)</label>
+          <label class="block text-xs font-bold mb-1.5 text-slate-600 dark:text-slate-300" data-i18n="pwdLabel">أدخل كلمة المرور للتعديل</label>
           <div class="relative">
-            <input id="adminPasswordInput" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••••••••" class="w-full px-4 py-2.5 pe-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:outline-none focus:border-cyan-500" required />
-            <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 end-3 flex items-center text-slate-400 hover:text-cyan-500 cursor-pointer" title="إظهار / إخفاء كلمة المرور">
+            <input type="password" id="adminPasswordInput" required placeholder="••••••••••" class="w-full px-3.5 py-2.5 pe-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:outline-none focus:border-cyan-500" />
+            <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 end-3 flex items-center text-slate-400 hover:text-cyan-500 cursor-pointer">
               <i id="pwdEyeIcon" class="fa-regular fa-eye"></i>
             </button>
           </div>
-          <p id="pwdErrorMsg" class="hidden text-xs text-rose-500 font-bold mt-2">
+          <p id="pwdErrorMsg" class="hidden text-xs font-bold text-rose-500 mt-1.5">
             <i class="fa-solid fa-circle-exclamation me-1"></i>
-            <span data-i18n="pwdWrong">كلمة المرور غير صحيحة! حاول مرة أخرى.</span>
+            <span data-i18n="pwdError">كلمة المرور غير صحيحة! حاول مرة أخرى.</span>
           </p>
         </div>
 
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" onclick="closePasswordModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:opacity-90 transition cursor-pointer" data-i18n="btnCancel">
-            إلغاء
-          </button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-emerald-500 text-white shadow-lg shadow-cyan-500/20 hover:opacity-95 transition cursor-pointer" data-i18n="pwdUnlockBtn">
-            فتح التعديل
-          </button>
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" onclick="closePasswordModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition cursor-pointer" data-i18n="btnCancel">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-emerald-500 text-white shadow-lg shadow-cyan-500/20 hover:opacity-95 transition cursor-pointer" data-i18n="btnUnlock">فتح التعديل</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Edit Profile Modal (Unlocked only after password verification) -->
-  <div id="editModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
-    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <h3 class="font-extrabold text-base sm:text-lg" data-i18n="modalTitle">تعديل بياناتي وأرقامي وحساباتي</h3>
-        <button onclick="closeEditModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-500/20 text-slate-500 hover:text-rose-500 flex items-center justify-center transition cursor-pointer">
+  <!-- EDIT DATA & PHOTO MODAL -->
+  <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <h3 class="font-extrabold text-lg flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-cyan-500"></i>
+          <span data-i18n="modalTitle">تعديل بياناتك وصورتك الشخصية</span>
+        </h3>
+        <button onclick="closeEditModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-500/20 hover:text-rose-500 flex items-center justify-center transition cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <form id="editForm" onsubmit="saveProfileData(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
-        <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="modalDesc">
-          أضف صورتك الشخصية، رقم هاتفك، أو رابط LinkedIn المباشر وسيتم حفظ التعديلات تلقائياً في متصفحك.
-        </p>
-
+      <form id="profileForm" onsubmit="saveProfileChanges(event)" class="space-y-4">
         <!-- Personal Photo Uploader inside Modal -->
-        <div class="p-4 rounded-2xl bg-slate-100/90 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-          <label class="block text-xs font-bold mb-2.5" data-i18n="lblInputPhoto">الصورة الشخصية (Personal Photo)</label>
-          <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-cyan-500/40 flex items-center justify-center overflow-hidden shrink-0">
-              <span id="modalPhotoMonogram" class="text-white font-mono font-bold text-lg">&lt;N/&gt;</span>
-              <img id="modalPhotoPreview" src="" alt="Preview" class="hidden w-full h-full object-cover" />
+        <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center gap-4">
+          <div class="w-16 h-16 shrink-0 rounded-2xl bg-slate-900 border border-cyan-500/40 overflow-hidden flex items-center justify-center text-white font-mono font-bold text-lg">
+            <span id="modalMonogram">&lt;N/&gt;</span>
+            <img id="modalPhotoPreview" src="" alt="Preview" class="hidden w-full h-full object-cover" />
+          </div>
+          <div class="flex-1 space-y-2">
+            <p class="text-xs font-bold" data-i18n="lblModalPhoto">الصورة الشخصية</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="document.getElementById('quickPhotoInput').click()" class="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-bold transition cursor-pointer">
+                <i class="fa-solid fa-upload me-1"></i> <span data-i18n="btnChoosePhoto">اختيار صورة</span>
+              </button>
+              <button type="button" onclick="removePhoto()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 text-xs font-bold transition cursor-pointer">
+                <i class="fa-solid fa-trash-can me-1"></i> <span data-i18n="btnRemovePhoto">حذف الصورة</span>
+              </button>
             </div>
-            <div class="flex-1 space-y-2">
-              <div class="flex flex-wrap items-center gap-2">
-                <label for="modalPhotoFile" class="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5">
-                  <i class="fa-solid fa-upload"></i>
-                  <span data-i18n="btnChoosePhoto">اختر صورة من جهازك</span>
-                </label>
-                <input type="file" id="modalPhotoFile" accept="image/*" class="hidden" onchange="handlePhotoFileChange(event, 'modal')" />
-                <button type="button" onclick="removePhoto()" class="px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-bold cursor-pointer transition">
-                  <i class="fa-solid fa-trash me-1"></i><span data-i18n="btnRemovePhoto">حذف الصورة</span>
-                </button>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold" data-i18n="lblPhotoPosition">تعديل موقع الصورة رأسياً:</span>
-                <input type="range" id="input-photo-pos" min="0" max="100" value="50" oninput="previewPhotoPosition(this.value)" class="flex-1 accent-cyan-500 cursor-pointer" />
-              </div>
+            <div class="flex items-center gap-2 pt-1">
+              <span class="text-[11px] text-slate-500" data-i18n="lblPhotoPos">محاذاة رأسية:</span>
+              <input type="range" id="photoPosRange" min="0" max="100" value="25" oninput="setPhotoPosition(this.value)" class="flex-1 accent-cyan-500 cursor-pointer" />
             </div>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold mb-1.5" data-i18n="lblInputPhone">رقم الهاتف / واتساب (Phone / WhatsApp)</label>
-          <input id="input-phone" type="text" dir="ltr" placeholder="+20 106 123 4478" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:outline-none focus:border-cyan-500" />
+          <label class="block text-xs font-bold mb-1 text-slate-600 dark:text-slate-300" data-i18n="lblInputPhone">رقم الهاتف / واتساب (مثال: +20 106 123 4478)</label>
+          <input type="text" id="inputPhone" dir="ltr" placeholder="+20 106 123 4478" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:outline-none focus:border-cyan-500" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold mb-1.5" data-i18n="lblInputEmail">البريد الإلكتروني (Email)</label>
-          <input id="input-email" type="email" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:outline-none focus:border-cyan-500" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold mb-1.5" data-i18n="lblInputLinkedinUrl">رابط حساب LinkedIn المباشر (اختياري)</label>
-          <input id="input-linkedin-url" type="url" dir="ltr" placeholder="https://www.linkedin.com/in/your-username" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:outline-none focus:border-cyan-500" />
+          <label class="block text-xs font-bold mb-1 text-slate-600 dark:text-slate-300">LinkedIn URL</label>
+          <input type="url" id="inputLinkedin" dir="ltr" placeholder="https://www.linkedin.com/in/your-username" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:outline-none focus:border-cyan-500" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold mb-1.5">Discord</label>
-            <input id="input-discord" type="text" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:outline-none focus:border-cyan-500" />
+            <label class="block text-xs font-bold mb-1 text-slate-600 dark:text-slate-300">GitHub Username</label>
+            <input type="text" id="inputGithub" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:outline-none focus:border-cyan-500" />
           </div>
           <div>
-            <label class="block text-xs font-bold mb-1.5">Instagram</label>
-            <input id="input-instagram" type="text" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:outline-none focus:border-cyan-500" />
+            <label class="block text-xs font-bold mb-1 text-slate-600 dark:text-slate-300">Instagram Username</label>
+            <input type="text" id="inputInstagram" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-mono focus:outline-none focus:border-cyan-500" />
           </div>
         </div>
 
-        <div class="pt-3 flex items-center justify-between gap-3">
-          <button type="button" onclick="resetProfileData()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-rose-500 hover:bg-rose-500/10 transition cursor-pointer" data-i18n="btnReset">
-            استعادة الافتراضي
-          </button>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="closeEditModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:opacity-90 transition cursor-pointer" data-i18n="btnCancel">
-              إلغاء
-            </button>
-            <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-emerald-500 text-white shadow-lg shadow-cyan-500/20 hover:opacity-95 transition cursor-pointer" data-i18n="btnSave">
-              حفظ التعديلات
-            </button>
+        <!-- Add Extra Custom Link -->
+        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+          <label class="block text-xs font-bold text-cyan-600 dark:text-cyan-400" data-i18n="lblExtraLink">+ إضافة لينك إضافي (Codewars / Telegram / Portfolio PDF)</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" id="extraLinkTitle" placeholder="اسم المنصة (مثلاً: Codewars)" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs focus:outline-none focus:border-cyan-500" />
+            <input type="url" id="extraLinkUrl" dir="ltr" placeholder="https://..." class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono focus:outline-none focus:border-cyan-500" />
           </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3">
+          <button type="button" onclick="closeEditModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition cursor-pointer" data-i18n="btnCancel">إلغاء</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-emerald-500 text-white shadow-lg shadow-cyan-500/20 hover:opacity-95 transition cursor-pointer" data-i18n="btnSave">حفظ التعديلات</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Application Logic -->
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600"></i>
+    <span id="toastMsg">تم النسخ بنجاح!</span>
+  </div>
+
   <script>
-    // Owner Edit Password
+    // Owner Password Lock
     const OWNER_PASSWORD = 'NourEldien#3';
     let isOwnerUnlocked = false;
     let pendingProtectedAction = null;
 
-    // Default verified profile state for Nour Eldien Mohamed (Phone embedded permanently)
-    const defaultProfile = {
+    // Default Profile State with verified details & phone number
+    const DEFAULT_PROFILE = {
       phone: '+20 106 123 4478',
       email: 'ethar0nour12345@gmail.com',
+      github: 'ethar0nour12345-creator',
       linkedinUrl: 'https://www.linkedin.com/search/results/all/?keywords=Nour%20Mohamed',
-      discord: '@nour080880',
-      instagram: '@tx.nour',
+      linkedinLabel: 'Nour Mohamed',
+      discord: 'nour080880',
+      instagram: 'tx.nour',
       photoData: '',
-      photoPosY: 50,
+      photoPosY: 25,
+      customLinks: []
     };
 
-    let currentLang = 'ar';
-    let profileState = { ...defaultProfile };
+    let profileState = { ...DEFAULT_PROFILE };
+    let currentLang = 'en';
+    let typingTimer = null;
 
-    // Bilingual Dictionary (Arabic / English)
+    // Translations dictionary (AR / EN)
     const translations = {
       ar: {
         navName: 'نور الدين محمد',
@@ -1100,110 +1113,122 @@
         navStory: 'تعريف عني',
         navTools: 'أدواتي (Tools)',
         navAccounts: 'حساباتي وأرقامي',
-        navSkills: 'المهارات',
         navProjects: 'أعمالي',
+        navMessage: 'راسلني',
         btnEdit: 'تعديل بياناتي',
         btnPdf: 'حفظ PDF',
-        badgeUni: 'جامعة الابتكار — Innovation University',
-        heroName: 'نور الدين محمد',
-        heroRole: 'طالب علوم حاسب (Computer Science) — الفرقة الأولى | جامعة الابتكار',
+        heroBadge: 'جامعة الابتكار — Innovation University',
+        heroTitle: 'نور الدين محمد',
         heroBio: 'طالب شغوف بمجال علوم الحاسب وتطوير البرمجيات وحل المشكلات البرمجية (Problem Solving) بلغة C++، مع اهتمام ببناء أساس قوي في الشبكات (Cisco Networking) والمنطق الرقمي والرياضيات الهندسية، بالإضافة إلى تصميم العروض والمحتوى البصري باحترافية.',
         ctaTools: 'أدواتي ومهاراتي',
         ctaContact: 'حساباتي وأرقامي',
         ctaWhatsapp: 'تواصل واتساب',
         ctaUploadPhoto: 'صورتي الشخصية',
-        secStoryTag: 'ABOUT ME & JOURNEY',
-        secStoryTitle: 'من أنا؟ — تعريفي ومساري الدراسي',
-        storyCardHeading: 'نبذة تعريفية شاملة',
-        storyPara1: 'أنا نور الدين محمد، طالب بالفرقة الأولى في كلية علوم الحاسب (Computer Science) بجامعة الابتكار. بدأت رحلتي في عالم البرمجة والتقنية بشغف لفهم كيفية عمل الأنظمة من الصفر — بدايةً من البوابات المنطقية وأنظمة العد والعتاد (Hardware)، وصولاً إلى كتابة الخوارزميات وحل المشكلات البرمجية بلغة C++.',
-        storyPara2: 'أؤمن بالتعلم العملي المستمر، لذلك أجمع بين الدراسة الأكاديمية والتدريب العملي عبر منصات مثل Cisco Networking Academy و Codewars و GitHub، مع تطوير مهاراتي في تصميم العروض التقديمية والمونتاج لإخراج أي مشروع بأفضل صورة احترافية.',
-        pillLocLbl: 'الموقع',
-        pillLocVal: 'مصر (Egypt)',
-        pillFocusLbl: 'التركيز الحالي',
-        pillGoalLbl: 'الهدف',
-        pillGoalVal: 'Software Engineer',
-        focusHeading: 'مجالات اهتمامي',
-        focus1Title: 'البرمجة وحل المشكلات',
-        focus1Sub: 'كتابة كود منظم بلغة C++ والتدرب على التفكير المنطقي.',
-        focus2Title: 'الشبكات وأنظمة الحاسب',
-        focus2Sub: 'دراسة أساسيات العتاد والشبكات عبر مسار Cisco.',
-        focus3Title: 'المنطق الرقمي والرياضيات',
-        focus3Sub: 'فهم البوابات المنطقية والتفاضل والفيزياء الهندسية.',
-        focus4Title: 'التصميم والعرض الاحترافي',
-        focus4Sub: 'تصميم العروض والمحتوى المرئي باستخدام Canva و CapCut.',
-        secToolsTag: 'MY TOOLS & WORKFLOW',
-        secToolsTitle: 'الأدوات والتقنيات اللي بستخدمها (My Tools)',
-        tabAll: 'الكل (All)',
-        tabDev: 'البرمجة والتطوير',
-        tabNet: 'الشبكات والأنظمة',
-        tabDesign: 'التصميم والإنتاجية',
-        toolCppDesc: 'لغتي الأساسية لكتابة الخوارزميات، هياكل البيانات، وحل مسائل البرمجة في الجامعة.',
-        toolVsDesc: 'بيئة التطوير الرئيسية لكتابة وتصحيح (Debugging) مشاريع C++ وتطوير صفحات الويب.',
-        toolGitDesc: 'لحفظ الأكواد والمشاريع البرمجية، إدارة الإصدارات، ومشاركة أعمالي بشكل منظم.',
-        toolCwDesc: 'منصة التدريب اليومي على تحديات البرمجة وتطوير سرعة التفكير المنطقي.',
-        toolCiscoDesc: 'دراسة أساسيات عتاد الحاسب والشبكات والتطبيق العملي على المعامل التفاعلية.',
-        toolLogicDesc: 'تصميم واختبار الدوائر المنطقية (Logic Gates) والتحويل بين أنظمة العد المختلفة.',
-        toolCanvaDesc: 'تصميم العروض التقديمية الجامعية، البوسترات، والملخصات البصرية بأسلوب عصري.',
-        toolOfficeDesc: 'مونتاج الفيديوهات التعليمية وإعداد التقارير والأبحاث الجامعية عبر Word و PowerPoint.',
-        statCourses: 'مقررات وأساسيات',
-        statTools: 'أدوات ولغات تقنية',
-        statReady: 'جاهزية للتسليم',
         btnRemovePhoto: 'حذف الصورة',
-        lblInputPhoto: 'الصورة الشخصية (Personal Photo)',
-        btnChoosePhoto: 'اختر صورة من جهازك',
-        lblPhotoPosition: 'تعديل موقع الصورة رأسياً:',
-        cardStudentTitle: 'البطاقة الأكاديمية',
-        cardYear: 'العام الجامعي 2026 / 2027',
-        lblFaculty: 'الكلية:',
-        valFaculty: 'علوم الحاسب (CS)',
-        lblUniversity: 'الجامعة:',
-        valUniversity: 'جامعة الابتكار',
+        statCourses: 'مقررات أساسية',
+        statTools: 'أداة ولغة برمجة',
+        statReady: 'جاهزية للتسليم',
+        cardProfileTitle: 'البطاقة الأكاديمية',
+        cardProfileSub: 'العام الجامعي 2026 / 2027',
+        lblMajor: 'التخصص:',
+        valMajor: 'علوم الحاسب (CS)',
+        lblUni: 'الجامعة:',
+        valUni: 'جامعة الابتكار',
         lblLevel: 'الفرقة:',
-        valLevel: 'الفرقة الأولى (Level 1)',
+        valLevel: 'الأولى (Freshman)',
         lblId: 'الرقم الجامعي:',
+        secStoryTag: 'WHO I AM & VISION',
+        secStoryTitle: 'من أنا؟ — تعريفي ومساري الدراسي',
+        storyCard1Title: 'نبذة شخصية وأكاديمية',
+        storyCard1Sub: 'طالب علوم حاسب • محلل ومبرمج',
+        storyPara1: 'أنا نور الدين محمد، طالب في الفرقة الأولى بكلية علوم الحاسب في جامعة الابتكار. بدأت رحلتي في عالم التكنولوجيا بشغف حقيقي لفهم كيف تعمل البرمجيات والشبكات من الداخل، وليس مجرد استخدامها.',
+        storyPara2: 'أركز حالياً على إتقان أساسيات البرمجة بلغة C++ وبناء التفكير المنطقي من خلال حل المسائل البرمجية، بالتوازي مع دراسة أساسيات الشبكات في Cisco Networking Academy، وتصميم الدوائر الرقمية، والرياضيات الهندسية، مع توثيق كل مشروع وتجربة أتعلمها في هذا البورتفوليو.',
+        tagCleanCode: 'كتابة كود منظم',
+        tagLogic: 'تفكير منطقي وتحليلي',
+        tagFastLearner: 'تعلّم ذاتي مستمر',
+        focusTitle: 'مجالات تركيزي الحالية',
+        focus1Title: 'البرمجة الهيكلية وحل المشكلات',
+        focus1Desc: 'تطبيق الخوارزميات وهياكل البيانات الأساسية بلغة C++.',
+        focus2Title: 'أساسيات الشبكات والعتاد (IT & Networking)',
+        focus2Desc: 'دراسة بروتوكولات الشبكات وتجميع وصيانة الحاسب عبر Cisco NetAcad.',
+        focus3Title: 'تطوير الويب والعرض التقديمي',
+        focus3Desc: 'بناء واجهات ويب حديثة وتقديم مشاريع وعروض أكاديمية احترافية.',
+        goalLabel: 'الهدف الحالي • CURRENT OBJECTIVE',
+        goalText: 'بناء سجل أعمال تقني متكامل يجمع بين التطبيقات البرمجية، مشاريع الجامعة، ومهارات حل المشكلات.',
+        secToolsTag: 'MY TOOLS & WORKFLOW',
+        secToolsTitle: 'الأدوات والتقنيات اللي بستخدمها',
+        filterAll: 'الكل',
+        filterDev: 'البرمجة والتطوير',
+        filterNet: 'الشبكات والمنطق',
+        filterDesign: 'التصميم والإنتاجية',
+        toolCppDesc: 'لغتي الأساسية في الجامعة لحل المسائل الخوارزمية، الدوال، المصفوفات، وبناء التطبيقات.',
+        toolVsDesc: 'بيئة التطوير الأساسية لكتابة واختبار أكواد C++ وتطوير صفحات الويب بسرعة ودقة.',
+        toolGitDesc: 'حفظ الأكواد والمشاريع البرمجية أونلاين وتنظيم الإصدارات ومشاركة الكود باحترافية.',
+        toolCwDesc: 'التدريب المستمر على التحديات البرمجية لتحسين سرعة التفكير وكتابة حلول فعّالة.',
+        toolCiscoDesc: 'محاكاة الشبكات، فهم عناوين الـ IP، وتطبيق أساسيات الـ IT والشبكات عملياً.',
+        toolLogicDesc: 'تصميم واختبار البوابات المنطقية (Logic Gates) وجداول الحقيقة والدوائر التوافقية.',
+        toolCanvaDesc: 'تصميم البوسترات الأكاديمية، الشرائح التقديمية، والهوية البصرية للمشاريع الجامعية.',
+        toolOfficeDesc: 'إعداد التقارير الأكاديمية، العروض التقديمية، ومونتاج الفيديوهات التوضيحية للمشاريع.',
         secAccountsTag: 'CONNECT & PROFILES',
         secAccountsTitle: 'حساباتي الرسمية ولينكات التواصل',
-        btnCustomizeLinks: 'تعديل البيانات (محمي بكلمة مرور)',
-        actSendEmail: 'إرسال رسالة',
-        actOpenProfile: 'فتح الحساب',
-        actOpenLinkedIn: 'عرض الحساب',
-        cardPhoneTitle: 'الهاتف / واتساب',
-        actOpenWhatsapp: 'واتساب مباشر',
-        actCopyUser: 'نسخ اليوزر',
-        secSkillsTag: 'SKILLS & STACK',
+        btnCustomizeLinks: 'تعديل البيانات',
+        cardPhoneTitle: 'رقم الهاتف / واتساب',
+        btnWhatsapp: 'واتساب',
+        cardEmailTitle: 'البريد الإلكتروني',
+        btnSendEmail: 'إرسال رسالة',
+        btnOpenProfile: 'فتح الحساب',
+        btnCopyUser: 'نسخ اسم المستخدم',
+        secSkillsTag: 'SKILLS & COMPETENCIES',
         secSkillsTitle: 'المهارات التقنية والأكاديمية',
-        skillCat1: 'البرمجة وأدوات التطوير',
-        skillCat2: 'الشبكات وأساسيات الحاسب',
-        skillCat3: 'الرياضيات والعلوم والمقررات الجامعية',
-        skillCat4: 'التصميم والإنتاجية',
+        skillCat1: 'البرمجة وأساسيات علوم الحاسب',
+        skillCat2: 'الشبكات والتصميم البصري',
         secProjTag: 'ACADEMIC PORTFOLIO',
-        secProjTitle: 'أعمالي وتطبيقاتي الجامعية',
+        secProjTitle: 'أعمالي وتطبيقاتي الأكاديمية',
         proj1Title: 'تطبيقات وحلول برمجية بلغة C++',
-        proj1Desc: 'مجموعة من البرامج والتدريبات العملية لحل المسائل المنطقية والرياضية باستخدام C++ (Loops, Arrays, Functions, OOP Basics) عبر Visual Studio و Codewars.',
-        proj2Title: 'معامل أساسيات العتاد والشبكات',
-        proj2Desc: 'تطبيقات مسار Computer Hardware Basics من أكاديمية سيسكو (Cisco)، وتشمل مكونات الحاسب الداخلية، أنظمة التشغيل، وتوصيل الشبكات الأساسية واستكشاف الأعطال.',
-        proj3Title: 'أنظمة العد، المنطق الرقمي ومقررات الكلية',
-        proj3Desc: 'ملخصات وتطبيقات عملية في التحويل بين أنظمة العد (Binary, Octal, Decimal, Hexadecimal) وتبسيط البوابات المنطقية (Logic Gates) ضمن مقررات الفرقة الأولى والرياضيات والفيزياء وحقوق الإنسان وريادة الأعمال.',
-        footerUni: 'كلية علوم الحاسب • جامعة الابتكار (Innovation University)',
-        pwdTitle: 'منطقة محمية — أدخل كلمة المرور',
-        pwdDesc: 'التعديل على بيانات البورتفوليو أو الصورة الشخصية مخصص لصاحب الموقع فقط.',
-        pwdLabel: 'كلمة المرور (Password)',
-        pwdWrong: 'كلمة المرور غير صحيحة! حاول مرة أخرى.',
-        pwdUnlockBtn: 'فتح التعديل',
-        modalTitle: 'تعديل بياناتي وأرقامي وحساباتي',
-        modalDesc: 'أضف صورتك الشخصية، رقم هاتفك، أو رابط LinkedIn المباشر وسيتم حفظ التعديلات تلقائياً في متصفحك.',
-        lblInputPhone: 'رقم الهاتف / واتساب (Phone / WhatsApp)',
-        lblInputEmail: 'البريد الإلكتروني (Email)',
-        lblInputLinkedinUrl: 'رابط حساب LinkedIn المباشر (اختياري)',
-        btnReset: 'استعادة الافتراضي',
+        proj1Desc: 'مجموعة من البرامج والمسائل الخوارزمية (Functions, Arrays, Control Flow) المنفذة ضمن مقررات علوم الحاسب وتحديات Codewars لتطوير التفكير المنطقي.',
+        proj2Title: 'أساسيات الشبكات وعتاد الحاسب',
+        proj2Desc: 'تدريبات عملية على مكونات الحاسب (Hardware & Software)، بروتوكولات الشبكات، وإعدادات الاتصال الأساسية ضمن منهج Cisco Networking Academy.',
+        proj3Title: 'الدوائر المنطقية والتصميم البصري',
+        proj3Desc: 'تصميم وتحليل البوابات المنطقية (Logic Gates) وجداول الحقيقة، بجانب إعداد العروض التقديمية والبوسترات الأكاديمية بشكل احترافي.',
+        msgKicker: 'HAVE SOMETHING IN MIND?',
+        msgTitlePrefix: 'أرسل لي',
+        msgTitleHighlight: 'رسالة',
+        msgSubtitle: 'املأ البيانات التالية وسيتم فتح تطبيق البريد الإلكتروني أو واتساب برسالتك جاهزة للإرسال مباشرة.',
+        lblSenderName: 'الاسم بالكامل',
+        phSenderName: 'اكتب اسمك هنا...',
+        lblSenderEmail: 'البريد الإلكتروني',
+        phSenderEmail: 'Enter your email',
+        lblSenderSubject: 'الموضوع',
+        phSenderSubject: 'بخصوص ماذا هذه الرسالة؟',
+        lblSenderMessage: 'رسالتك',
+        phSenderMessage: 'اكتب رسالتك هنا...',
+        btnSendMsg: 'إرسال الرسالة',
+        btnSendWhatsappMsg: 'إرسال عبر واتساب',
+        toastMsgSent: 'تم تجهيز رسالتك للإرسال!',
+        footerCopy: 'نور الدين محمد — كلية علوم الحاسب • جامعة الابتكار',
+        pwdTitle: 'تحقق من الهوية',
+        pwdSub: 'مخصص لصاحب البورتفوليو فقط',
+        pwdLabel: 'أدخل كلمة المرور للتعديل',
+        pwdError: 'كلمة المرور غير صحيحة! حاول مرة أخرى.',
+        btnUnlock: 'فتح التعديل',
+        modalTitle: 'تعديل بياناتك وصورتك الشخصية',
+        lblModalPhoto: 'الصورة الشخصية',
+        btnChoosePhoto: 'اختيار صورة',
+        lblPhotoPos: 'محاذاة رأسية:',
+        lblInputPhone: 'رقم الهاتف / واتساب (مثال: +20 106 123 4478)',
+        lblExtraLink: '+ إضافة لينك إضافي (Codewars / Telegram / Portfolio PDF)',
         btnCancel: 'إلغاء',
         btnSave: 'حفظ التعديلات',
         toastCopied: 'تم النسخ إلى الحافظة بنجاح!',
-        toastSaved: 'تم حفظ بياناتك بنجاح!',
-        toastReset: 'تمت استعادة البيانات الافتراضية.',
+        toastSaved: 'تم حفظ التعديلات بنجاح!',
         toastPhotoUpdated: 'تم تحديث صورتك الشخصية بنجاح!',
-        toastPhotoRemoved: 'تم حذف الصورة الشخصية.',
-        toastUnlocked: 'تم التحقق بنجاح! وضع التعديل مفتوح الآن.',
+        toastUnlocked: 'تم التحقق! وضع التعديل مفتوح الآن.',
+        typingRoles: [
+          'طالب علوم حاسب @ جامعة الابتكار',
+          'مطور برمجيات وحل مشكلات بلغة C++',
+          'متدرب في Cisco Networking Academy',
+          'مصمم عروض ومحتوى بصري إبداعي'
+        ]
       },
       en: {
         navName: 'Nour Eldien Mohamed',
@@ -1211,127 +1236,196 @@
         navStory: 'Who I Am',
         navTools: 'My Tools',
         navAccounts: 'Accounts & Contact',
-        navSkills: 'Skills',
         navProjects: 'Portfolio',
+        navMessage: 'Message Me',
         btnEdit: 'Edit Info',
         btnPdf: 'Export PDF',
-        badgeUni: 'Innovation University — جامعة الابتكار',
-        heroName: 'Nour Eldien Mohamed',
-        heroRole: '1st-Year Computer Science Student | Innovation University',
+        heroBadge: 'Innovation University — جامعة الابتكار',
+        heroTitle: 'Nour Eldien Mohamed',
         heroBio: 'Passionate Computer Science freshman focused on software development, algorithmic problem solving in C++, Cisco networking fundamentals, digital logic, and engineering mathematics, combined with clean visual design and presentation skills.',
         ctaTools: 'My Tools & Stack',
         ctaContact: 'Accounts & Contact',
         ctaWhatsapp: 'WhatsApp Direct',
         ctaUploadPhoto: 'My Photo',
-        secStoryTag: 'ABOUT ME & JOURNEY',
-        secStoryTitle: 'Who I Am — Personal Introduction & Academic Path',
-        storyCardHeading: 'Personal Overview',
-        storyPara1: 'I am Nour Eldien Mohamed, a freshman Computer Science student at Innovation University. I started my journey in technology with a strong curiosity to understand how computer systems work from the ground up — from logic gates, numbering systems, and hardware to writing clean algorithms and solving problems in C++.',
-        storyPara2: 'I believe in continuous hands-on learning, combining university coursework with practical platforms like Cisco Networking Academy, Codewars, and GitHub, alongside visual design and video editing to present every project professionally.',
-        pillLocLbl: 'Location',
-        pillLocVal: 'Egypt',
-        pillFocusLbl: 'Current Focus',
-        pillGoalLbl: 'Career Goal',
-        pillGoalVal: 'Software Engineer',
-        focusHeading: 'Core Areas of Focus',
-        focus1Title: 'Programming & Problem Solving',
-        focus1Sub: 'Writing structured C++ code and sharpening algorithmic thinking.',
-        focus2Title: 'Networking & Systems',
-        focus2Sub: 'Learning hardware architecture and networking via Cisco.',
-        focus3Title: 'Digital Logic & Mathematics',
-        focus3Sub: 'Mastering logic gates, calculus, and engineering physics.',
-        focus4Title: 'Design & Visual Presentation',
-        focus4Sub: 'Crafting presentations and media using Canva & CapCut.',
-        secToolsTag: 'MY TOOLS & WORKFLOW',
-        secToolsTitle: 'Tools & Technologies I Use (My Tools)',
-        tabAll: 'All Tools',
-        tabDev: 'Development',
-        tabNet: 'Networking & Logic',
-        tabDesign: 'Design & Media',
-        toolCppDesc: 'My primary programming language for algorithms, data structures, and problem solving.',
-        toolVsDesc: 'Main development environment for coding, debugging C++ labs, and building web pages.',
-        toolGitDesc: 'Version control and repository hosting to organize and showcase my code.',
-        toolCwDesc: 'Daily algorithmic challenges to build speed and clean logical problem-solving habits.',
-        toolCiscoDesc: 'Interactive networking and computer hardware labs through Cisco Networking Academy.',
-        toolLogicDesc: 'Designing and verifying truth tables, logic gates, and multi-base number conversions.',
-        toolCanvaDesc: 'Creating modern university presentations, visual summaries, and structured layouts.',
-        toolOfficeDesc: 'Video editing for educational demos and academic reports using Word & PowerPoint.',
+        btnRemovePhoto: 'Remove',
         statCourses: 'Core Courses',
         statTools: 'Tools & Languages',
         statReady: 'Submission Ready',
-        btnRemovePhoto: 'Remove Photo',
-        lblInputPhoto: 'Personal Photo',
-        btnChoosePhoto: 'Choose Photo from Device',
-        lblPhotoPosition: 'Vertical Photo Position:',
-        cardStudentTitle: 'Academic Profile',
-        cardYear: 'Academic Year 2026 / 2027',
-        lblFaculty: 'Major:',
-        valFaculty: 'Computer Science (CS)',
-        lblUniversity: 'University:',
-        valUniversity: 'Innovation University',
+        cardProfileTitle: 'Academic Profile',
+        cardProfileSub: 'Academic Year 2026 / 2027',
+        lblMajor: 'Major:',
+        valMajor: 'Computer Science (CS)',
+        lblUni: 'University:',
+        valUni: 'Innovation University',
         lblLevel: 'Year:',
         valLevel: 'Freshman (Level 1)',
         lblId: 'Student ID:',
+        secStoryTag: 'WHO I AM & VISION',
+        secStoryTitle: 'Who I Am — Bio & Academic Journey',
+        storyCard1Title: 'Personal & Academic Overview',
+        storyCard1Sub: 'Computer Science Student • Problem Solver',
+        storyPara1: 'I am Nour Eldien Mohamed, a freshman Computer Science student at Innovation University. My journey into technology started with a deep curiosity to understand how software systems and networks operate under the hood.',
+        storyPara2: 'Currently, I focus on mastering structured programming in C++ and algorithmic problem solving, alongside studying Cisco Networking fundamentals, digital logic design, and engineering mathematics—documenting every milestone in this portfolio.',
+        tagCleanCode: 'Clean & Structured Code',
+        tagLogic: 'Analytical Problem Solving',
+        tagFastLearner: 'Continuous Self-Learner',
+        focusTitle: 'Current Focus Areas',
+        focus1Title: 'Structured Programming & Algorithms',
+        focus1Desc: 'Implementing core logic, functions, and data structures in C++.',
+        focus2Title: 'Networking & IT Infrastructure',
+        focus2Desc: 'Studying network protocols and hardware fundamentals via Cisco NetAcad.',
+        focus3Title: 'Web Development & Visual Presentation',
+        focus3Desc: 'Building modern web interfaces and crafting clean academic presentations.',
+        goalLabel: 'CURRENT OBJECTIVE',
+        goalText: 'Building a comprehensive technical portfolio combining software implementations, university coursework, and problem-solving skills.',
+        secToolsTag: 'MY TOOLS & WORKFLOW',
+        secToolsTitle: 'Tools & Technologies I Use',
+        filterAll: 'All',
+        filterDev: 'Development',
+        filterNet: 'Networking & Logic',
+        filterDesign: 'Design & Productivity',
+        toolCppDesc: 'My primary university language for algorithmic problem solving, functions, arrays, and console apps.',
+        toolVsDesc: 'Primary IDE and code editor for writing, debugging C++ programs, and building web pages.',
+        toolGitDesc: 'Version control and cloud hosting for organizing repositories and sharing source code.',
+        toolCwDesc: 'Regular algorithmic coding challenges to sharpen logical thinking and code efficiency.',
+        toolCiscoDesc: 'Network simulation, IP addressing fundamentals, and practical IT essentials labs.',
+        toolLogicDesc: 'Designing and testing digital logic gates, truth tables, and combinational circuits.',
+        toolCanvaDesc: 'Creating academic posters, clean presentation decks, and visual project assets.',
+        toolOfficeDesc: 'Preparing structured academic reports, slide decks, and project walkthrough videos.',
         secAccountsTag: 'CONNECT & PROFILES',
-        secAccountsTitle: 'Verified Accounts & Contact Links',
-        btnCustomizeLinks: 'Edit Info (Password Protected)',
-        actSendEmail: 'Send Email',
-        actOpenProfile: 'Open Profile',
-        actOpenLinkedIn: 'View LinkedIn',
+        secAccountsTitle: 'Official Accounts & Contact Links',
+        btnCustomizeLinks: 'Edit Info',
         cardPhoneTitle: 'Phone / WhatsApp',
-        actOpenWhatsapp: 'WhatsApp Chat',
-        actCopyUser: 'Copy Handle',
-        secSkillsTag: 'SKILLS & STACK',
+        btnWhatsapp: 'WhatsApp',
+        cardEmailTitle: 'Email Address',
+        btnSendEmail: 'Send Email',
+        btnOpenProfile: 'Open Profile',
+        btnCopyUser: 'Copy Username',
+        secSkillsTag: 'SKILLS & COMPETENCIES',
         secSkillsTitle: 'Technical & Academic Skills',
-        skillCat1: 'Programming & Dev Tools',
-        skillCat2: 'Networking & Systems',
-        skillCat3: 'Math, Sciences & University Courses',
-        skillCat4: 'Design & Productivity',
+        skillCat1: 'Programming & CS Fundamentals',
+        skillCat2: 'Networking & Visual Design',
         secProjTag: 'ACADEMIC PORTFOLIO',
-        secProjTitle: 'Academic Projects & Coursework',
-        proj1Title: 'C++ Problem Solving & Labs',
-        proj1Desc: 'Collection of structured C++ programs and algorithmic exercises covering loops, arrays, functions, and core logic built with Visual Studio and Codewars.',
-        proj2Title: 'Cisco Hardware & Networking Labs',
-        proj2Desc: 'Hands-on coursework from Cisco Networking Academy (Computer Hardware Basics), covering PC architecture, operating systems, and foundational network setup.',
-        proj3Title: 'Numbering Systems, Logic & Coursework',
-        proj3Desc: 'Coursework and structured exercises in Binary/Hex conversions, logic gates, calculus, physics, human rights, and entrepreneurship as part of Level 1 Computer Science.',
-        footerUni: 'Faculty of Computer Science • Innovation University',
-        pwdTitle: 'Protected Area — Enter Password',
-        pwdDesc: 'Editing portfolio details or the profile photo is restricted to the site owner.',
-        pwdLabel: 'Password',
-        pwdWrong: 'Incorrect password! Please try again.',
-        pwdUnlockBtn: 'Unlock Editor',
-        modalTitle: 'Edit Contact Info & Links',
-        modalDesc: 'Upload your personal photo, phone number, or direct LinkedIn URL. Changes are saved automatically in your browser.',
-        lblInputPhone: 'Phone / WhatsApp Number',
-        lblInputEmail: 'Email Address',
-        lblInputLinkedinUrl: 'Direct LinkedIn Profile URL (Optional)',
-        btnReset: 'Reset Default',
+        secProjTitle: 'Coursework & Practical Implementations',
+        proj1Title: 'C++ Algorithmic Solutions & Programs',
+        proj1Desc: 'Structured C++ implementations covering functions, arrays, control flow, and Codewars problem-solving challenges.',
+        proj2Title: 'Cisco Networking & IT Essentials',
+        proj2Desc: 'Hands-on labs covering computer hardware/software architecture, networking fundamentals, and connectivity configuration.',
+        proj3Title: 'Digital Logic & Visual Presentations',
+        proj3Desc: 'Boolean algebra truth tables, logic gate circuit design, and polished visual presentations for academic coursework.',
+        msgKicker: 'HAVE SOMETHING IN MIND?',
+        msgTitlePrefix: 'Send Me a',
+        msgTitleHighlight: 'Message',
+        msgSubtitle: 'Fill in the details below and your email app or WhatsApp will open with your message ready to send.',
+        lblSenderName: 'Your Name',
+        phSenderName: 'Enter your name',
+        lblSenderEmail: 'Your Email',
+        phSenderEmail: 'Enter your email',
+        lblSenderSubject: 'Subject',
+        phSenderSubject: 'What is this about?',
+        lblSenderMessage: 'Your Message',
+        phSenderMessage: 'Write your message here...',
+        btnSendMsg: 'Send Message',
+        btnSendWhatsappMsg: 'Send via WhatsApp',
+        toastMsgSent: 'Your message is ready to send!',
+        footerCopy: 'Nour Eldien Mohamed — Faculty of Computer Science • Innovation University',
+        pwdTitle: 'Owner Verification',
+        pwdSub: 'Restricted to portfolio owner only',
+        pwdLabel: 'Enter Password to Unlock Editing',
+        pwdError: 'Incorrect password! Please try again.',
+        btnUnlock: 'Unlock',
+        modalTitle: 'Edit Profile Info & Photo',
+        lblModalPhoto: 'Personal Photo',
+        btnChoosePhoto: 'Choose Photo',
+        lblPhotoPos: 'Vertical Position:',
+        lblInputPhone: 'Phone / WhatsApp Number (e.g., +20 106 123 4478)',
+        lblExtraLink: '+ Add Custom Link (Codewars / Telegram / Drive)',
         btnCancel: 'Cancel',
         btnSave: 'Save Changes',
         toastCopied: 'Copied to clipboard!',
-        toastSaved: 'Profile changes saved!',
-        toastReset: 'Reset to default profile.',
+        toastSaved: 'Changes saved successfully!',
         toastPhotoUpdated: 'Personal photo updated!',
-        toastPhotoRemoved: 'Personal photo removed.',
         toastUnlocked: 'Verified! Edit mode unlocked.',
+        typingRoles: [
+          'CS Freshman @ Innovation University',
+          'C++ Programmer & Problem Solver',
+          'Cisco Networking Academy Trainee',
+          'Creative Visual & Presentation Designer'
+        ]
       }
     };
 
-    const typingRolesByLang = {
-      ar: [
-        'طالب علوم حاسب (Computer Science) — الفرقة الأولى | جامعة الابتكار',
-        'مهتم بحل المشكلات البرمجية (Problem Solving) بلغة C++',
-        'متدرب في Cisco Networking Academy وأساسيات الشبكات والعتاد',
-        'شغوف بالمنطق الرقمي والرياضيات وتصميم العروض التقديمية'
-      ],
-      en: [
-        '1st-Year Computer Science Student | Innovation University',
-        'Problem Solver & C++ Programming Enthusiast',
-        'Cisco Networking Academy & Hardware Fundamentals Learner',
-        'Digital Logic, Calculus & Visual Design Explorer'
-      ]
-    };
+    // Filter Tools by Category
+    function filterTools(category, btnEl) {
+      document.querySelectorAll('.tool-filter-btn').forEach((btn) => {
+        btn.classList.remove('bg-cyan-500', 'text-white', 'shadow-sm');
+        btn.classList.add('bg-slate-200/80', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+      });
+      if (btnEl) {
+        btnEl.classList.remove('bg-slate-200/80', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        btnEl.classList.add('bg-cyan-500', 'text-white', 'shadow-sm');
+      }
+
+      document.querySelectorAll('.tool-card').forEach((card) => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Direct Message Form Submit -> Opens Email Client pre-filled
+    function handleDirectMessageSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const subject = document.getElementById('senderSubject').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+
+      const fullBody = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+      const mailtoUrl = `mailto:${encodeURIComponent(profileState.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
+
+      showToast(translations[currentLang].toastMsgSent);
+      window.location.href = mailtoUrl;
+    }
+
+    // Send Direct Message via WhatsApp
+    function sendDirectMessageViaWhatsapp() {
+      const name = document.getElementById('senderName').value.trim();
+      const subject = document.getElementById('senderSubject').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+
+      if (!name || !message) {
+        document.getElementById('directMessageForm').reportValidity();
+        return;
+      }
+
+      const cleanPhone = (profileState.phone || '+201061234478').replace(/[^0-9]/g, '');
+      const waText = `مرحباً نور، أنا ${name}${subject ? ` (${subject})` : ''}:\n${message}`;
+      const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(waText)}`;
+
+      showToast(translations[currentLang].toastMsgSent);
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Secret Owner Trigger (Double-click on <N/> logo or press Ctrl + Shift + E)
+    function triggerSecretOwnerLogin(event) {
+      if (event) event.preventDefault();
+      if (isOwnerUnlocked) {
+        openEditModal();
+      } else {
+        requestProtectedAction('edit');
+      }
+    }
+
+    function revealOwnerControls() {
+      document.querySelectorAll('.owner-only-control').forEach((el) => {
+        el.classList.remove('hidden');
+        el.classList.add('inline-flex');
+      });
+      renderPhotoUI();
+    }
 
     // Password-Protected Action Handler
     function requestProtectedAction(actionType) {
@@ -1378,8 +1472,7 @@
 
       if (entered === OWNER_PASSWORD) {
         isOwnerUnlocked = true;
-        const lockIcon = document.getElementById('editLockIcon');
-        if (lockIcon) lockIcon.className = 'fa-solid fa-lock-open text-emerald-400 text-xs';
+        revealOwnerControls();
         const action = pendingProtectedAction;
         closePasswordModal();
         showToast(translations[currentLang].toastUnlocked);
@@ -1391,45 +1484,114 @@
     }
 
     function executeProtectedAction(actionType) {
-      if (actionType === 'photo') {
+      if (actionType === 'edit') {
+        openEditModalDirect();
+      } else if (actionType === 'photo') {
         document.getElementById('quickPhotoInput').click();
-      } else {
-        openEditModal();
       }
     }
 
-    // Load saved data from localStorage safely
+    // Safe DOM helper
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+
+    function setHref(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.href = value;
+    }
+
+    // Load saved data from localStorage
     function loadProfileData() {
       try {
-        const saved = localStorage.getItem('nour_portfolio_v2');
+        const saved = localStorage.getItem('nour_portfolio_v4');
         if (saved) {
-          profileState = { ...defaultProfile, ...JSON.parse(saved) };
+          profileState = { ...DEFAULT_PROFILE, ...JSON.parse(saved) };
         }
       } catch (e) {
-        console.warn('LocalStorage unavailable:', e);
+        console.warn('Could not load saved profile state:', e);
       }
       renderProfileData();
     }
 
-    // Apply photo rendering to Hero and Modal
+    // Handle Personal Photo Upload (Compressed cleanly for localStorage)
+    function handlePhotoFileSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const maxDim = 480;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxDim) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else if (h > maxDim) {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          profileState.photoData = canvas.toDataURL('image/jpeg', 0.86);
+          saveStateToStorage();
+          renderPhotoUI();
+          showToast(translations[currentLang].toastPhotoUpdated);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function adjustPhotoPosition(delta) {
+      const next = Math.min(100, Math.max(0, (profileState.photoPosY ?? 25) + delta));
+      setPhotoPosition(next);
+    }
+
+    function setPhotoPosition(val) {
+      profileState.photoPosY = Number(val);
+      const range = document.getElementById('photoPosRange');
+      if (range) range.value = profileState.photoPosY;
+      saveStateToStorage();
+      renderPhotoUI();
+    }
+
+    function removePhoto() {
+      profileState.photoData = '';
+      saveStateToStorage();
+      renderPhotoUI();
+    }
+
     function renderPhotoUI() {
       const heroImg = document.getElementById('heroPhotoImg');
       const heroMonogram = document.getElementById('heroMonogram');
       const heroControls = document.getElementById('heroPhotoControls');
       const modalImg = document.getElementById('modalPhotoPreview');
-      const modalMonogram = document.getElementById('modalPhotoMonogram');
-      const posInput = document.getElementById('input-photo-pos');
+      const modalMonogram = document.getElementById('modalMonogram');
+      const posY = profileState.photoPosY ?? 25;
 
-      const posY = typeof profileState.photoPosY === 'number' ? profileState.photoPosY : 50;
-      if (posInput) posInput.value = posY;
+      if (!heroImg || !heroMonogram || !heroControls) return;
 
       if (profileState.photoData) {
         heroImg.src = profileState.photoData;
         heroImg.style.objectPosition = `center ${posY}%`;
         heroImg.classList.remove('hidden');
         heroMonogram.classList.add('hidden');
-        heroControls.classList.remove('hidden');
-        heroControls.classList.add('flex');
+        if (isOwnerUnlocked) {
+          heroControls.classList.remove('hidden');
+          heroControls.classList.add('flex');
+        } else {
+          heroControls.classList.add('hidden');
+          heroControls.classList.remove('flex');
+        }
 
         if (modalImg && modalMonogram) {
           modalImg.src = profileState.photoData;
@@ -1452,130 +1614,144 @@
       }
     }
 
-    function persistState() {
+    function saveStateToStorage() {
       try {
-        localStorage.setItem('nour_portfolio_v2', JSON.stringify(profileState));
+        localStorage.setItem('nour_portfolio_v4', JSON.stringify(profileState));
       } catch (e) {
-        console.warn('Could not save to localStorage:', e);
-        showToast(currentLang === 'ar' ? 'حجم الصورة كبير للتخزين المحلي، جرب صورة أصغر.' : 'Image too large for browser storage, try a smaller photo.');
+        console.warn('Storage quota exceeded:', e);
       }
     }
 
-    function handlePhotoFileChange(event, source) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      if (!file.type.startsWith('image/')) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const maxDim = 600;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) {
-              h = Math.round((h * maxDim) / w);
-              w = maxDim;
-            } else {
-              w = Math.round((w * maxDim) / h);
-              h = maxDim;
-            }
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          profileState.photoData = canvas.toDataURL('image/jpeg', 0.85);
-          profileState.photoPosY = 50;
-          persistState();
-          renderPhotoUI();
-          showToast(translations[currentLang].toastPhotoUpdated);
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
-    }
-
-    function adjustPhotoPosition(delta) {
-      if (!isOwnerUnlocked) {
-        requestProtectedAction('edit');
-        return;
-      }
-      if (!profileState.photoData) return;
-      const next = Math.max(0, Math.min(100, (profileState.photoPosY ?? 50) + delta));
-      profileState.photoPosY = next;
-      persistState();
-      renderPhotoUI();
-    }
-
-    function previewPhotoPosition(val) {
-      const posY = Number(val);
-      profileState.photoPosY = posY;
-      const heroImg = document.getElementById('heroPhotoImg');
-      const modalImg = document.getElementById('modalPhotoPreview');
-      if (heroImg) heroImg.style.objectPosition = `center ${posY}%`;
-      if (modalImg) modalImg.style.objectPosition = `center ${posY}%`;
-    }
-
-    function removePhoto() {
-      if (!isOwnerUnlocked) {
-        requestProtectedAction('edit');
-        return;
-      }
-      profileState.photoData = '';
-      profileState.photoPosY = 50;
-      persistState();
-      renderPhotoUI();
-      showToast(translations[currentLang].toastPhotoRemoved);
-    }
-
-    // Apply profileState to DOM elements
+    // Render Profile Data into UI
     function renderProfileData() {
-      const setText = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = val;
-      };
-      const setHref = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.href = val;
-      };
+      setText('displayEmail', profileState.email);
+      setHref('emailHref', `mailto:${profileState.email}`);
 
-      setText('display-email', profileState.email);
-      setHref('link-email', `mailto:${profileState.email}`);
+      setText('displayGithub', `@${profileState.github}`);
+      setHref('githubHref', `https://github.com/${profileState.github}`);
 
-      setText('display-phone', profileState.phone);
-      const cleanPhone = profileState.phone.replace(/[^+\d]/g, '');
-      const intlDigits = cleanPhone.startsWith('01') ? `20${cleanPhone.slice(1)}` : cleanPhone.replace(/^\+/, '');
-      setHref('link-phone', intlDigits.length >= 10 ? `https://wa.me/${intlDigits}` : 'https://wa.me/201061234478');
-      setHref('link-call', intlDigits.length >= 10 ? `tel:+${intlDigits}` : 'tel:+201061234478');
+      setText('displayLinkedin', profileState.linkedinLabel);
+      setHref('linkedinHref', profileState.linkedinUrl);
 
-      setHref('link-linkedin', profileState.linkedinUrl);
+      setText('displayDiscord', `@${profileState.discord}`);
 
-      const discordClean = profileState.discord.replace(/^@/, '');
-      setText('display-discord', `@${discordClean}`);
+      setText('displayInstagram', `@${profileState.instagram}`);
+      setHref('instagramHref', `https://instagram.com/${profileState.instagram}`);
 
-      const igClean = profileState.instagram.replace(/^@/, '');
-      setText('display-instagram', `@${igClean}`);
-      setHref('link-instagram', `https://instagram.com/${igClean}`);
+      // Phone & WhatsApp
+      const cleanPhone = (profileState.phone || '').replace(/[^0-9+]/g, '');
+      const waDigits = cleanPhone.replace(/^\+/, '');
+      setText('displayPhone', profileState.phone || '+20 106 123 4478');
+      setHref('whatsappLink', `https://wa.me/${waDigits || '201061234478'}`);
+      setHref('telLink', `tel:${cleanPhone || '+201061234478'}`);
 
       renderPhotoUI();
+
+      // Custom Links
+      const customContainer = document.getElementById('customLinksContainer');
+      if (customContainer) {
+        customContainer.innerHTML = '';
+        if (profileState.customLinks && profileState.customLinks.length > 0) {
+          customContainer.classList.remove('hidden');
+          profileState.customLinks.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'tilt-card p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4 print-card';
+            card.innerHTML = `
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-11 h-11 shrink-0 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-link"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="font-bold text-base truncate">${escapeHtml(item.title)}</h3>
+                    <p class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5">${escapeHtml(item.url)}</p>
+                  </div>
+                </div>
+                <button onclick="removeCustomLink(${index})" class="owner-only-control ${isOwnerUnlocked ? '' : 'hidden'} no-print text-slate-400 hover:text-rose-500 text-xs cursor-pointer" title="حذف">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+              <div class="no-print flex items-center gap-2">
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-600 dark:text-cyan-400 text-xs font-bold text-center transition">
+                  <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> ${translations[currentLang].btnOpenProfile}
+                </a>
+                <button onclick="copyText('${escapeHtml(item.url)}')" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition cursor-pointer">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </div>
+            `;
+            customContainer.appendChild(card);
+          });
+        } else {
+          customContainer.classList.add('hidden');
+        }
+      }
     }
 
-    // Modal controls
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // Copy helpers (iFrame-safe fallback using execCommand)
+    function copyField(field) {
+      const map = {
+        phone: profileState.phone,
+        email: profileState.email,
+        github: `https://github.com/${profileState.github}`,
+        linkedin: profileState.linkedinUrl,
+        discord: profileState.discord,
+        instagram: `https://instagram.com/${profileState.instagram}`
+      };
+      if (map[field]) copyText(map[field]);
+    }
+
+    function copyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(translations[currentLang].toastCopied);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Toast notification
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      setText('toastMsg', message);
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+        toast.classList.remove('opacity-100');
+      }, 2400);
+    }
+
+    // Edit Modal Controls (Protected by Password)
     function openEditModal() {
       if (!isOwnerUnlocked) {
         requestProtectedAction('edit');
         return;
       }
-      document.getElementById('input-phone').value = profileState.phone;
-      document.getElementById('input-email').value = profileState.email;
-      document.getElementById('input-linkedin-url').value =
-        profileState.linkedinUrl === defaultProfile.linkedinUrl ? '' : profileState.linkedinUrl;
-      document.getElementById('input-discord').value = profileState.discord;
-      document.getElementById('input-instagram').value = profileState.instagram;
+      openEditModalDirect();
+    }
+
+    function openEditModalDirect() {
+      document.getElementById('inputPhone').value = profileState.phone || '';
+      document.getElementById('inputLinkedin').value = profileState.linkedinUrl || '';
+      document.getElementById('inputGithub').value = profileState.github || '';
+      document.getElementById('inputInstagram').value = profileState.instagram || '';
+      document.getElementById('photoPosRange').value = profileState.photoPosY ?? 25;
+      document.getElementById('extraLinkTitle').value = '';
+      document.getElementById('extraLinkUrl').value = '';
       renderPhotoUI();
 
       const modal = document.getElementById('editModal');
@@ -1589,77 +1765,215 @@
       modal.classList.remove('flex');
     }
 
-    function saveProfileData(event) {
+    function saveProfileChanges(event) {
       event.preventDefault();
-      profileState.phone = document.getElementById('input-phone').value.trim() || defaultProfile.phone;
-      profileState.email = document.getElementById('input-email').value.trim() || defaultProfile.email;
-      const liInput = document.getElementById('input-linkedin-url').value.trim();
-      profileState.linkedinUrl = liInput ? liInput : defaultProfile.linkedinUrl;
-      profileState.discord = document.getElementById('input-discord').value.trim() || defaultProfile.discord;
-      profileState.instagram = document.getElementById('input-instagram').value.trim() || defaultProfile.instagram;
-      const posInput = document.getElementById('input-photo-pos');
-      if (posInput) profileState.photoPosY = Number(posInput.value);
+      profileState.phone = document.getElementById('inputPhone').value.trim();
+      const liUrl = document.getElementById('inputLinkedin').value.trim();
+      if (liUrl) {
+        profileState.linkedinUrl = liUrl;
+        profileState.linkedinLabel = liUrl.includes('/in/')
+          ? liUrl.split('/in/')[1].replace(/\//g, '')
+          : 'Nour Mohamed';
+      }
+      const gh = document.getElementById('inputGithub').value.trim().replace(/^@/, '');
+      if (gh) profileState.github = gh;
 
-      persistState();
+      const ig = document.getElementById('inputInstagram').value.trim().replace(/^@/, '');
+      if (ig) profileState.instagram = ig;
+
+      const extraTitle = document.getElementById('extraLinkTitle').value.trim();
+      const extraUrl = document.getElementById('extraLinkUrl').value.trim();
+      if (extraTitle && extraUrl) {
+        profileState.customLinks.push({ title: extraTitle, url: extraUrl });
+      }
+
+      saveStateToStorage();
       renderProfileData();
       closeEditModal();
       showToast(translations[currentLang].toastSaved);
     }
 
-    function resetProfileData() {
-      profileState = { ...defaultProfile };
-      try {
-        localStorage.removeItem('nour_portfolio_v2');
-      } catch (e) {}
+    function removeCustomLink(index) {
+      profileState.customLinks.splice(index, 1);
+      saveStateToStorage();
       renderProfileData();
-      closeEditModal();
-      showToast(translations[currentLang].toastReset);
     }
 
-    // Clipboard helper
-    function copyText(text) {
-      const temp = document.createElement('textarea');
-      temp.value = text;
-      temp.style.position = 'fixed';
-      temp.style.opacity = '0';
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand('copy');
-        showToast(translations[currentLang].toastCopied);
-      } catch (err) {
-        console.error('Copy failed', err);
+    // Animated Typing Effect in Hero
+    function resetTypingAnimation() {
+      if (typingTimer) clearTimeout(typingTimer);
+      const roles = translations[currentLang].typingRoles;
+      const targetEl = document.getElementById('typingRoleText');
+      if (!targetEl) return;
+
+      let roleIdx = 0;
+      let charIdx = 0;
+      let isDeleting = false;
+
+      function tick() {
+        const currentRole = roles[roleIdx % roles.length];
+        if (isDeleting) {
+          charIdx--;
+          targetEl.textContent = currentRole.substring(0, charIdx);
+        } else {
+          charIdx++;
+          targetEl.textContent = currentRole.substring(0, charIdx);
+        }
+
+        let speed = isDeleting ? 35 : 65;
+        if (!isDeleting && charIdx === currentRole.length) {
+          speed = 1800;
+          isDeleting = true;
+        } else if (isDeleting && charIdx === 0) {
+          isDeleting = false;
+          roleIdx++;
+          speed = 350;
+        }
+        typingTimer = setTimeout(tick, speed);
       }
-      document.body.removeChild(temp);
+      tick();
     }
 
-    function copyValue(elementId) {
-      const el = document.getElementById(elementId);
-      if (el) copyText(el.textContent.trim());
+    // Scroll Reveal, Animated Skill Bars & Counters
+    function initScrollAnimations() {
+      const revealEls = document.querySelectorAll('.reveal-item');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+
+            // Animate skill bars inside section
+            entry.target.querySelectorAll('.skill-bar-fill').forEach((bar) => {
+              const targetW = bar.style.getPropertyValue('--target-width') || '85%';
+              bar.style.width = targetW;
+            });
+
+            // Animate stat counters inside section
+            entry.target.querySelectorAll('.counter-num').forEach((counter) => {
+              if (counter.dataset.animated) return;
+              counter.dataset.animated = 'true';
+              const target = Number(counter.dataset.target || 0);
+              const suffix = counter.dataset.suffix || '';
+              let current = 0;
+              const step = Math.max(1, Math.ceil(target / 35));
+              const interval = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                  current = target;
+                  clearInterval(interval);
+                }
+                counter.textContent = current + suffix;
+              }, 28);
+            });
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealEls.forEach((el) => observer.observe(el));
     }
 
-    function copyHref(elementId) {
-      const el = document.getElementById(elementId);
-      if (el) copyText(el.href);
+    // Subtle 3D Tilt Effect on Cards
+    function initCardTilt() {
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-3px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
     }
 
-    // Toast notification
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toastMessage');
-      toastMsg.textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-3');
-      toast.classList.add('opacity-100', 'translate-y-0');
+    // Floating Tech Network Particles Canvas
+    function initTechParticles() {
+      const canvas = document.getElementById('techParticlesCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
 
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-3');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2400);
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const particleCount = Math.min(34, Math.floor((width * height) / 38000));
+      const particles = Array.from({ length: particleCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 2 + 1
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        const isDark = document.documentElement.classList.contains('dark');
+        ctx.fillStyle = isDark ? 'rgba(56, 189, 248, 0.35)' : 'rgba(2, 132, 199, 0.25)';
+        ctx.strokeStyle = isDark ? 'rgba(52, 211, 153, 0.12)' : 'rgba(16, 185, 129, 0.1)';
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
     }
 
-    // Theme toggle (Dark <-> Light)
+    // Apply Language UI without toggling state
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const html = document.documentElement;
+      html.lang = currentLang;
+      html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      setText('langBtn', currentLang === 'ar' ? 'EN' : 'عربي');
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (translations[currentLang][key]) {
+          el.placeholder = translations[currentLang][key];
+        }
+      });
+
+      resetTypingAnimation();
+      renderProfileData();
+    }
+
+    // Language Switcher (EN <-> AR)
+    function toggleLanguage() {
+      applyLanguage(currentLang === 'en' ? 'ar' : 'en');
+    }
+
+    // Dark / Light Theme Toggle
     function toggleTheme() {
       const html = document.documentElement;
       const icon = document.getElementById('themeIcon');
@@ -1672,230 +1986,18 @@
       }
     }
 
-    // Language toggle (AR <-> EN)
-    function toggleLanguage() {
-      currentLang = currentLang === 'ar' ? 'en' : 'ar';
-      const html = document.documentElement;
-      html.setAttribute('lang', currentLang);
-      html.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
-
-      document.getElementById('langToggleBtn').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
-
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        if (translations[currentLang][key]) {
-          el.textContent = translations[currentLang][key];
-        }
-      });
-
-      resetTypingAnimation();
-      renderProfileData();
-    }
-
-    // Filter My Tools Cards by Category
-    function filterTools(category) {
-      document.querySelectorAll('.tool-tab-btn').forEach((btn) => {
-        const isActive = btn.getAttribute('data-filter') === category;
-        if (isActive) {
-          btn.className = 'tool-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-500 text-white shadow-md shadow-cyan-500/20 transition cursor-pointer';
-        } else {
-          btn.className = 'tool-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-cyan-500/20 transition cursor-pointer';
-        }
-      });
-
-      document.querySelectorAll('#toolsGrid .tool-card').forEach((card) => {
-        const cardCat = card.getAttribute('data-tool-cat');
-        if (category === 'all' || cardCat === category) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    }
-
-    // Typing Role Switcher Animation
-    let typingPhraseIndex = 0;
-    let typingCharIndex = 0;
-    let isDeletingRole = false;
-    let typingTimer = null;
-
-    function resetTypingAnimation() {
-      clearTimeout(typingTimer);
-      typingPhraseIndex = 0;
-      typingCharIndex = 0;
-      isDeletingRole = false;
-      runTypingLoop();
-    }
-
-    function runTypingLoop() {
-      const targetEl = document.getElementById('typingRole');
-      if (!targetEl) return;
-      const phrases = typingRolesByLang[currentLang] || typingRolesByLang.ar;
-      const currentPhrase = phrases[typingPhraseIndex % phrases.length];
-
-      if (!isDeletingRole) {
-        typingCharIndex++;
-        targetEl.textContent = currentPhrase.slice(0, typingCharIndex);
-        if (typingCharIndex >= currentPhrase.length) {
-          isDeletingRole = true;
-          typingTimer = setTimeout(runTypingLoop, 2000);
-          return;
-        }
-        typingTimer = setTimeout(runTypingLoop, 42);
-      } else {
-        typingCharIndex--;
-        targetEl.textContent = currentPhrase.slice(0, Math.max(0, typingCharIndex));
-        if (typingCharIndex <= 0) {
-          isDeletingRole = false;
-          typingPhraseIndex = (typingPhraseIndex + 1) % phrases.length;
-          typingTimer = setTimeout(runTypingLoop, 350);
-          return;
-        }
-        typingTimer = setTimeout(runTypingLoop, 24);
+    // Secret keyboard shortcut (Ctrl + Shift + E) for Owner Login
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'E' || e.key === 'e')) {
+        e.preventDefault();
+        triggerSecretOwnerLogin();
       }
-    }
-
-    // Scroll Reveal, Stat Counters & Skill Bars via IntersectionObserver
-    function initScrollAnimations() {
-      let countersAnimated = false;
-      let barsAnimated = false;
-
-      const animateCounters = () => {
-        if (countersAnimated) return;
-        countersAnimated = true;
-        document.querySelectorAll('.stat-counter').forEach((el) => {
-          const target = Number(el.getAttribute('data-target') || 0);
-          const suffix = el.getAttribute('data-suffix') || '';
-          const duration = 1100;
-          const startTime = performance.now();
-
-          const step = (now) => {
-            const progress = Math.min((now - startTime) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            el.textContent = `${Math.round(eased * target)}${suffix}`;
-            if (progress < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-        });
-      };
-
-      const animateSkillBars = () => {
-        if (barsAnimated) return;
-        barsAnimated = true;
-        document.querySelectorAll('.skill-bar-fill').forEach((bar) => {
-          bar.style.width = bar.getAttribute('data-width') || '0%';
-        });
-      };
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              if (entry.target.id === 'about') animateCounters();
-              if (entry.target.id === 'skills') animateSkillBars();
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-
-      document.querySelectorAll('.reveal-item').forEach((sec) => observer.observe(sec));
-
-      setTimeout(() => {
-        const hero = document.getElementById('about');
-        if (hero) hero.classList.add('is-visible');
-        animateCounters();
-      }, 120);
-    }
-
-    // Interactive 3D Tilt Hover on Cards
-    function initCardTilt() {
-      if (window.matchMedia('(pointer: coarse)').matches) return;
-      document.querySelectorAll('.glass-card').forEach((card) => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          const rotateX = (-y * 7).toFixed(2);
-          const rotateY = (x * 7).toFixed(2);
-          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = '';
-        });
-      });
-    }
-
-    // Floating Geometric Tech Particles Canvas
-    function initTechParticles() {
-      const canvas = document.getElementById('techCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let width = (canvas.width = window.innerWidth);
-      let height = (canvas.height = window.innerHeight);
-
-      const count = Math.min(34, Math.max(14, Math.floor((width * height) / 48000)));
-      const particles = Array.from({ length: count }, (_, idx) => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        size: 3 + (idx % 4) * 2,
-        shape: idx % 3,
-        alpha: 0.14 + Math.random() * 0.18,
-      }));
-
-      window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      });
-
-      function draw() {
-        ctx.clearRect(0, 0, width, height);
-        const isDark = document.documentElement.classList.contains('dark');
-        const strokeColor = isDark ? '6, 182, 212' : '14, 116, 144';
-
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < -20) p.x = width + 20;
-          if (p.x > width + 20) p.x = -20;
-          if (p.y < -20) p.y = height + 20;
-          if (p.y > height + 20) p.y = -20;
-
-          ctx.save();
-          ctx.strokeStyle = `rgba(${strokeColor}, ${p.alpha})`;
-          ctx.lineWidth = 1.25;
-          ctx.translate(p.x, p.y);
-
-          if (p.shape === 0) {
-            ctx.beginPath();
-            ctx.arc(0, 0, p.size, 0, Math.PI * 2);
-            ctx.stroke();
-          } else if (p.shape === 1) {
-            ctx.rotate(Math.PI / 4);
-            ctx.strokeRect(-p.size / 1.4, -p.size / 1.4, p.size * 1.4, p.size * 1.4);
-          } else {
-            ctx.beginPath();
-            ctx.moveTo(-p.size, 0);
-            ctx.lineTo(p.size, 0);
-            ctx.moveTo(0, -p.size);
-            ctx.moveTo(0, p.size);
-            ctx.stroke();
-          }
-          ctx.restore();
-        }
-        requestAnimationFrame(draw);
-      }
-      draw();
-    }
+    });
 
     // Initialize on load
     window.addEventListener('DOMContentLoaded', () => {
       loadProfileData();
-      resetTypingAnimation();
+      applyLanguage('en');
       initScrollAnimations();
       initCardTilt();
       initTechParticles();
